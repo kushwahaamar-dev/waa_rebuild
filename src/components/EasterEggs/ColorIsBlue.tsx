@@ -182,24 +182,40 @@ export function ColorIsBlue() {
         return () => clearTimeout(timer);
     }, [phase]);
 
-    // "Sike" phase — animate wheel to all-blue, then show SIKE text, then video
+    // "Sike" phase — show SIKE text first, then turn wheel blue, then video
+    const [wheelBlue, setWheelBlue] = useState(false);
+
     useEffect(() => {
         if (phase !== "sike") return;
+
+        // Step 1: Immediately show "SIKE MF" text (wheel still shows orange)
+        setSikeText(true);
+        setWheelBlue(false);
+
+        // Step 2: After 1s, start turning the wheel blue
+        const blueTimer = setTimeout(() => {
+            setWheelBlue(true);
+        }, 1000);
+
+        return () => clearTimeout(blueTimer);
+    }, [phase]);
+
+    // Animate wheel to blue once wheelBlue is triggered
+    useEffect(() => {
+        if (!wheelBlue) return;
 
         const canvas = canvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        // Animate wheel colors from original to all-blue over 600ms
-        const duration = 600;
+        const duration = 800;
         const startTime = performance.now();
         let animId: number;
 
         const animate = (now: number) => {
             const elapsed = now - startTime;
             const t = Math.min(elapsed / duration, 1);
-            // Ease in-out
             const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
             const blendedColors = WHEEL_COLORS.map((c, i) => lerpColor(c, ALL_BLUE[i], eased));
             drawWheel(ctx, canvas.width, finalRotationRef.current, blendedColors);
@@ -207,26 +223,19 @@ export function ColorIsBlue() {
             if (t < 1) {
                 animId = requestAnimationFrame(animate);
             } else {
-                // Wheel is fully blue — now show the SIKE text
-                setSikeText(true);
+                // Wheel is fully blue — wait a beat then go to video
+                setTimeout(() => {
+                    setPhase("video");
+                    setShowText(false);
+                    setSikeText(false);
+                    setWheelBlue(false);
+                }, 1500);
             }
         };
 
         animId = requestAnimationFrame(animate);
-
         return () => cancelAnimationFrame(animId);
-    }, [phase, drawWheel]);
-
-    // After sike text is shown, transition to video
-    useEffect(() => {
-        if (!sikeText) return;
-        const timer = setTimeout(() => {
-            setPhase("video");
-            setShowText(false);
-            setSikeText(false);
-        }, 2500);
-        return () => clearTimeout(timer);
-    }, [sikeText]);
+    }, [wheelBlue, drawWheel]);
 
     // Video phase — auto play
     useEffect(() => {
@@ -254,7 +263,7 @@ export function ColorIsBlue() {
                 className="fixed inset-0 z-[99999] overflow-hidden"
                 style={{
                     backgroundColor:
-                        phase === "sike" || phase === "video" ? "#0047FF" : "#111",
+                        phase === "video" || (phase === "sike" && wheelBlue) ? "#0047FF" : "#111",
                 }}
             >
                 {/* Spinning Wheel + Landed + Sike Phases (wheel stays visible) */}
