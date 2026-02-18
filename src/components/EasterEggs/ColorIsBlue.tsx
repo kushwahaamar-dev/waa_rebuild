@@ -132,12 +132,12 @@ export function ColorIsBlue() {
         if (!ctx) return;
 
         const sliceAngle = (2 * Math.PI) / WHEEL_COLORS.length;
-        // We want the pointer (top, -π/2) to point at orange (index 2)
-        // The center of slice 2 is at angle: 2*sliceAngle + sliceAngle/2
-        // To align it to top (-π/2): targetRot = -π/2 - (2*sliceAngle + sliceAngle/2) + fullSpins
+        // We want the pointer (top = -π/2 in canvas coords) to point at orange (index 2)
+        // Center of slice 2 is at angle: 2*sliceAngle + sliceAngle/2
+        // After rotation: sliceCenter + rot = -π/2 → rot = -π/2 - sliceCenter + fullSpins
         const targetSliceCenter = 2 * sliceAngle + sliceAngle / 2;
         const fullSpins = 6 * 2 * Math.PI; // 6 full spins
-        const targetRotation = fullSpins - targetSliceCenter + Math.PI / 2;
+        const targetRotation = fullSpins - targetSliceCenter - Math.PI / 2;
         // Spin goes from 0 to ~40 radians
 
         const duration = 4000; // 4 seconds
