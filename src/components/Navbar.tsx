@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -20,6 +21,7 @@ const links = [
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-light-1/80 backdrop-blur-md border-b border-dark-1/5">
@@ -43,17 +45,31 @@ export function Navbar() {
 
                     {/* Desktop Links */}
                     <div className="hidden md:flex items-center space-x-8">
-                        {links.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="group relative text-sm font-medium text-dark-1/70 hover:text-dark-1 transition-colors py-2"
-                            >
-                                {link.label}
-                                {/* Animated underline */}
-                                <span className="absolute left-0 -bottom-0.5 w-0 h-[2px] bg-dark-1 transition-all duration-300 ease-out group-hover:w-full" />
-                            </Link>
-                        ))}
+                        {links.map((link) => {
+                            const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={`group relative text-sm font-medium transition-colors py-2 ${isActive ? "text-dark-1" : "text-dark-1/70 hover:text-dark-1"
+                                        }`}
+                                >
+                                    {link.label}
+                                    {/* Active underline */}
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="navbar-active"
+                                            className="absolute left-0 -bottom-0.5 w-full h-[2px] bg-dark-1"
+                                            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                        />
+                                    )}
+                                    {/* Hover underline (only when not active) */}
+                                    {!isActive && (
+                                        <span className="absolute left-0 -bottom-0.5 w-0 h-[2px] bg-dark-1 transition-all duration-300 ease-out group-hover:w-full" />
+                                    )}
+                                </Link>
+                            );
+                        })}
                         <CartButton />
 
                         <Link href="/join">
@@ -125,7 +141,10 @@ export function Navbar() {
                                     <Link
                                         href={link.href}
                                         onClick={() => setIsOpen(false)}
-                                        className="block text-lg font-medium text-dark-1 py-3 px-2 rounded-lg hover:bg-dark-1/5 transition-colors"
+                                        className={`block text-lg font-medium py-3 px-2 rounded-lg transition-colors ${pathname === link.href || pathname.startsWith(link.href + "/")
+                                                ? "text-dark-1 bg-dark-1/5 border-l-2 border-dark-1"
+                                                : "text-dark-1 hover:bg-dark-1/5"
+                                            }`}
                                     >
                                         {link.label}
                                     </Link>
