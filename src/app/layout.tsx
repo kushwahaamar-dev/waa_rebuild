@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 import { KonamiMatrix } from "@/components/EasterEggs/KonamiMatrix";
+import { ColorIsBlue } from "@/components/EasterEggs/ColorIsBlue";
 import { ConsoleSignature } from "@/components/EasterEggs/ConsoleSignature";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -54,6 +55,7 @@ export default function RootLayout({
           <MembershipProvider>
             <ConsoleSignature />
             <KonamiMatrix />
+            <ColorIsBlue />
             <GridBackground />
             <div className="relative z-10">
               {children}
