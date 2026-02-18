@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Rocket, Send, Github, Globe, User, Mail, Code2, FileText, Layers, CheckCircle } from "lucide-react";
+import { X, Send, Github, Globe, User, Mail, Code2, FileText, Layers, CheckCircle } from "lucide-react";
 
 type Phase = "idle" | "form" | "submitted";
 
@@ -162,8 +162,8 @@ export function BullishForm() {
                             {/* Header */}
                             <div className="sticky top-0 bg-light-1/95 backdrop-blur-sm border-b border-dark-1/5 px-8 py-5 flex items-center justify-between z-10">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-dark-1 rounded-xl flex items-center justify-center">
-                                        <Rocket className="w-5 h-5 text-light-1" />
+                                    <div className="w-10 h-10 rounded-xl overflow-hidden border border-dark-1/10">
+                                        <img src="/images/mascot.jpeg" alt="WAA Mascot" className="w-full h-full object-cover" />
                                     </div>
                                     <div>
                                         <h2 className="text-xl font-serif text-dark-1">Builder Portal</h2>

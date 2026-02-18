@@ -15,12 +15,17 @@ export function Footer() {
                     {/* Brand Column - 3 cols */}
                     <div className="md:col-span-3 p-8 md:p-12 border-b md:border-b-0 md:border-r border-dark-1/10 flex flex-col justify-between h-full min-h-[300px]">
                         <div>
-                            <Link href="/" className="block mb-6">
+                            <Link href="/" className="flex items-center gap-3 mb-6">
                                 <span className="sr-only">WAA</span>
                                 <img
                                     src="/images/waa-logo.png"
                                     alt="WAA Logo"
                                     className="h-12 w-auto object-contain"
+                                />
+                                <img
+                                    src="/images/mascot.jpeg"
+                                    alt="WAA Mascot"
+                                    className="h-10 w-10 rounded-lg border border-dark-1/10 hover:rotate-6 transition-transform"
                                 />
                             </Link>
                             <p className="text-xs font-mono text-dark-1/60 leading-relaxed max-w-[200px] uppercase tracking-wide">

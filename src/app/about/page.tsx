@@ -59,7 +59,12 @@ export default function AboutPage() {
                             <h3 className="font-serif text-2xl mb-2">Type</h3>
                             <p className="text-dark-1/60 font-sans">Student-led Nonprofit</p>
                         </div>
-                        <div>
+                        <div className="flex flex-col items-center">
+                            <img
+                                src="/images/mascot.jpeg"
+                                alt="WAA Mascot"
+                                className="w-16 h-16 rounded-xl mb-3 border-2 border-dark-1/10 hover:scale-110 hover:rotate-3 transition-transform duration-300"
+                            />
                             <h3 className="font-serif text-2xl mb-2">Mascot</h3>
                             <p className="text-dark-1/60 font-sans">Red Raiders</p>
                         </div>

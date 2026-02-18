@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Flame, Gem, Heart, Lightbulb, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
-import { TerminalTyping, AsciiNetwork, AsciiRocket } from "@/components/AsciiAnimations";
+import { TerminalTyping, AsciiRocket } from "@/components/AsciiAnimations";
 
 export default function JoinPage() {
     return (
@@ -41,7 +41,18 @@ export default function JoinPage() {
                     </div>
 
                     <div className="hidden lg:flex items-center justify-center">
-                        <AsciiNetwork className="scale-150" />
+                        <div className="relative">
+                            <div className="w-64 h-64 rounded-3xl overflow-hidden border-4 border-dark-1/10 shadow-2xl hover:scale-105 hover:-rotate-2 transition-all duration-500">
+                                <img
+                                    src="/images/mascot.jpeg"
+                                    alt="WAA Mascot"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            <div className="absolute -bottom-3 -right-3 bg-dark-1 text-light-1 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider shadow-lg">
+                                gm builder
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
