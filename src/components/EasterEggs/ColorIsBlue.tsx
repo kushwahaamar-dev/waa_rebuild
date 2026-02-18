@@ -22,22 +22,40 @@ const WHEEL_COLORS = [
 
 type Phase = "idle" | "spinning" | "landed" | "sike" | "video";
 
+const ALL_BLUE = WHEEL_COLORS.map(() => "#0047FF");
+
+function lerpColor(a: string, b: string, t: number): string {
+    const parse = (hex: string) => [
+        parseInt(hex.slice(1, 3), 16),
+        parseInt(hex.slice(3, 5), 16),
+        parseInt(hex.slice(5, 7), 16),
+    ];
+    const [r1, g1, b1] = parse(a);
+    const [r2, g2, b2] = parse(b);
+    const r = Math.round(r1 + (r2 - r1) * t);
+    const g = Math.round(g1 + (g2 - g1) * t);
+    const bl = Math.round(b1 + (b2 - b1) * t);
+    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${bl.toString(16).padStart(2, '0')}`;
+}
+
 export function ColorIsBlue() {
     const [phase, setPhase] = useState<Phase>("idle");
     const [sequence, setSequence] = useState<string[]>([]);
     const [rotation, setRotation] = useState(0);
     const [showText, setShowText] = useState(false);
+    const [sikeText, setSikeText] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const finalRotationRef = useRef(0);
 
     const secretCode = ["c", "o", "l", "o", "r", "i", "s", "b", "l", "u", "e"];
 
-    // Draw color wheel on canvas
-    const drawWheel = useCallback((ctx: CanvasRenderingContext2D, size: number, rot: number) => {
+    // Draw color wheel on canvas with custom colors
+    const drawWheel = useCallback((ctx: CanvasRenderingContext2D, size: number, rot: number, colors: string[] = WHEEL_COLORS) => {
         const cx = size / 2;
         const cy = size / 2;
         const radius = size / 2 - 10;
-        const sliceAngle = (2 * Math.PI) / WHEEL_COLORS.length;
+        const sliceAngle = (2 * Math.PI) / colors.length;
 
         ctx.clearRect(0, 0, size, size);
         ctx.save();
@@ -45,7 +63,7 @@ export function ColorIsBlue() {
         ctx.rotate(rot);
         ctx.translate(-cx, -cy);
 
-        WHEEL_COLORS.forEach((color, i) => {
+        colors.forEach((color, i) => {
             const start = i * sliceAngle;
             const end = start + sliceAngle;
             ctx.beginPath();
@@ -96,6 +114,7 @@ export function ColorIsBlue() {
                 setPhase("idle");
                 setSequence([]);
                 setShowText(false);
+                setSikeText(false);
                 setRotation(0);
             }
         };
@@ -139,7 +158,8 @@ export function ColorIsBlue() {
             if (t < 1) {
                 animId = requestAnimationFrame(animate);
             } else {
-                // Landed on orange
+                // Landed on orange — save final rotation
+                finalRotationRef.current = targetRotation;
                 setTimeout(() => setPhase("landed"), 300);
             }
         };
@@ -162,16 +182,51 @@ export function ColorIsBlue() {
         return () => clearTimeout(timer);
     }, [phase]);
 
-    // "Sike" phase — flash blue, show text, then video
+    // "Sike" phase — animate wheel to all-blue, then show SIKE text, then video
     useEffect(() => {
         if (phase !== "sike") return;
-        setShowText(true);
+
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Animate wheel colors from original to all-blue over 600ms
+        const duration = 600;
+        const startTime = performance.now();
+        let animId: number;
+
+        const animate = (now: number) => {
+            const elapsed = now - startTime;
+            const t = Math.min(elapsed / duration, 1);
+            // Ease in-out
+            const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            const blendedColors = WHEEL_COLORS.map((c, i) => lerpColor(c, ALL_BLUE[i], eased));
+            drawWheel(ctx, canvas.width, finalRotationRef.current, blendedColors);
+
+            if (t < 1) {
+                animId = requestAnimationFrame(animate);
+            } else {
+                // Wheel is fully blue — now show the SIKE text
+                setSikeText(true);
+            }
+        };
+
+        animId = requestAnimationFrame(animate);
+
+        return () => cancelAnimationFrame(animId);
+    }, [phase, drawWheel]);
+
+    // After sike text is shown, transition to video
+    useEffect(() => {
+        if (!sikeText) return;
         const timer = setTimeout(() => {
             setPhase("video");
             setShowText(false);
+            setSikeText(false);
         }, 2500);
         return () => clearTimeout(timer);
-    }, [phase]);
+    }, [sikeText]);
 
     // Video phase — auto play
     useEffect(() => {
@@ -202,8 +257,8 @@ export function ColorIsBlue() {
                         phase === "sike" || phase === "video" ? "#0047FF" : "#111",
                 }}
             >
-                {/* Spinning Wheel Phase */}
-                {(phase === "spinning" || phase === "landed") && (
+                {/* Spinning Wheel + Landed + Sike Phases (wheel stays visible) */}
+                {(phase === "spinning" || phase === "landed" || phase === "sike") && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                         {/* Title */}
                         <motion.h2
@@ -211,7 +266,7 @@ export function ColorIsBlue() {
                             animate={{ opacity: 1, y: 0 }}
                             className="text-white text-3xl md:text-5xl font-serif mb-10 tracking-tight"
                         >
-                            What&apos;s your color?
+                            {phase === "sike" && sikeText ? "" : "What's your color?"}
                         </motion.h2>
 
                         {/* Wheel Container */}
@@ -235,9 +290,31 @@ export function ColorIsBlue() {
                                 height={400}
                                 className="w-[300px] h-[300px] md:w-[400px] md:h-[400px]"
                             />
+
+                            {/* SIKE MF text overlaid on the blue wheel */}
+                            {phase === "sike" && sikeText && (
+                                <motion.div
+                                    initial={{ scale: 0, rotate: -20 }}
+                                    animate={{ scale: 1, rotate: 0 }}
+                                    transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                                    className="absolute inset-0 flex flex-col items-center justify-center z-30"
+                                >
+                                    <motion.p
+                                        className="text-5xl md:text-7xl font-serif font-bold text-white leading-none"
+                                        animate={{
+                                            scale: [1, 1.1, 1],
+                                            rotate: [0, -3, 3, 0],
+                                        }}
+                                        transition={{ duration: 0.5, repeat: Infinity }}
+                                        style={{ textShadow: "0 0 40px rgba(255,255,255,0.6)" }}
+                                    >
+                                        SIKE MF
+                                    </motion.p>
+                                </motion.div>
+                            )}
                         </div>
 
-                        {/* Landed result */}
+                        {/* Landed result text */}
                         {phase === "landed" && showText && (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.5 }}
@@ -256,53 +333,22 @@ export function ColorIsBlue() {
                                 </p>
                             </motion.div>
                         )}
+
+                        {/* IT'S BLUE text below wheel during sike */}
+                        {phase === "sike" && sikeText && (
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.3 }}
+                                className="mt-10 text-2xl md:text-4xl text-white/80 font-mono"
+                            >
+                                IT&apos;S BLUE 💙
+                            </motion.p>
+                        )}
                     </div>
                 )}
 
-                {/* SIKE Phase */}
-                {phase === "sike" && showText && (
-                    <motion.div
-                        initial={{ scale: 0, rotate: -20 }}
-                        animate={{ scale: 1, rotate: 0 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-[#0047FF]"
-                    >
-                        {/* Flashing background effect */}
-                        <motion.div
-                            className="absolute inset-0"
-                            animate={{
-                                backgroundColor: [
-                                    "#0047FF",
-                                    "#0033CC",
-                                    "#0055FF",
-                                    "#0047FF",
-                                ],
-                            }}
-                            transition={{ duration: 0.4, repeat: Infinity }}
-                        />
 
-                        <motion.p
-                            className="relative z-10 text-6xl md:text-[10rem] font-serif font-bold text-white leading-none"
-                            animate={{
-                                scale: [1, 1.1, 1],
-                                rotate: [0, -3, 3, 0],
-                            }}
-                            transition={{ duration: 0.5, repeat: Infinity }}
-                            style={{ textShadow: "0 0 60px rgba(255,255,255,0.5)" }}
-                        >
-                            SIKE MF
-                        </motion.p>
-
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.5 }}
-                            className="relative z-10 text-2xl md:text-4xl text-white/80 font-mono mt-6"
-                        >
-                            IT&apos;S BLUE 💙
-                        </motion.p>
-                    </motion.div>
-                )}
 
                 {/* Video Phase */}
                 {phase === "video" && (
