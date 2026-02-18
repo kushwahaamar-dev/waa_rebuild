@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedLink, MagneticButton } from "./MicroInteractions";
-import { ThemeToggle } from "./ThemeToggle";
+
 import { CartButton } from "./merch/CartButton";
 
 const links = [
@@ -55,7 +55,7 @@ export function Navbar() {
                             </Link>
                         ))}
                         <CartButton />
-                        <ThemeToggle />
+
                         <Link href="/join">
                             <motion.div
                                 whileHover={{ scale: 1.05, y: -2 }}
@@ -139,7 +139,7 @@ export function Navbar() {
                             >
                                 <div className="flex items-center gap-4 mb-4">
                                     <CartButton />
-                                    <ThemeToggle />
+
                                 </div>
                                 <Link href="/join" onClick={() => setIsOpen(false)}>
                                     <Button className="w-full rounded-full">Join WAA</Button>

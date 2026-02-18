@@ -52,11 +52,11 @@ function SuccessContent() {
                 >
                     <div className="flex items-center justify-center gap-3">
                         <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center">
-                            <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                            <AlertTriangle className="w-5 h-5 text-amber-600400" />
                         </div>
                         <div className="text-left">
-                            <p className="text-sm font-medium text-amber-700 dark:text-amber-300">Demo Mode</p>
-                            <p className="text-xs text-amber-600/70 dark:text-amber-400/70">
+                            <p className="text-sm font-medium text-amber-700300">Demo Mode</p>
+                            <p className="text-xs text-amber-600/70400/70">
                                 This is a simulated checkout. No payment was processed.
                             </p>
                         </div>
@@ -95,8 +95,8 @@ function SuccessContent() {
                 transition={{ delay: 0.3 }}
             >
                 <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-mono mb-6 ${isDemo
-                    ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
-                    : 'bg-green-500/10 text-green-600 dark:text-green-400'
+                    ? 'bg-amber-500/10 text-amber-600400'
+                    : 'bg-green-500/10 text-green-600400'
                     }`}>
                     <Sparkles className="w-4 h-4" />
                     {isDemo ? 'Demo Order Complete' : 'Order Confirmed'}
@@ -104,7 +104,7 @@ function SuccessContent() {
             </motion.div>
 
             <motion.h1
-                className="text-4xl md:text-5xl font-serif text-dark-1 dark:text-light-1 mb-4"
+                className="text-4xl md:text-5xl font-serif text-dark-11 mb-4"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
@@ -113,7 +113,7 @@ function SuccessContent() {
             </motion.h1>
 
             <motion.p
-                className="text-lg text-dark-1/60 dark:text-light-1/60 font-sans mb-10 leading-relaxed"
+                className="text-lg text-dark-1/601/60 font-sans mb-10 leading-relaxed"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
@@ -131,25 +131,25 @@ function SuccessContent() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
             >
-                <div className="bg-white dark:bg-white/[0.03] border border-dark-1/5 dark:border-white/5 rounded-2xl p-5 text-left">
-                    <div className="w-10 h-10 bg-dark-1/5 dark:bg-white/5 rounded-xl flex items-center justify-center mb-3">
-                        <Mail className="w-5 h-5 text-dark-1 dark:text-light-1" />
+                <div className="bg-white/[0.03] border border-dark-1/5/5 rounded-2xl p-5 text-left">
+                    <div className="w-10 h-10 bg-dark-1/5/5 rounded-xl flex items-center justify-center mb-3">
+                        <Mail className="w-5 h-5 text-dark-11" />
                     </div>
-                    <h3 className="font-serif text-dark-1 dark:text-light-1 mb-1">
+                    <h3 className="font-serif text-dark-11 mb-1">
                         {isDemo ? 'Email Integration' : 'Check Your Email'}
                     </h3>
-                    <p className="text-sm text-dark-1/50 dark:text-light-1/50 font-sans">
+                    <p className="text-sm text-dark-1/501/50 font-sans">
                         {isDemo ? 'Add email service to send confirmations' : 'Order details and tracking info incoming'}
                     </p>
                 </div>
-                <div className="bg-white dark:bg-white/[0.03] border border-dark-1/5 dark:border-white/5 rounded-2xl p-5 text-left">
-                    <div className="w-10 h-10 bg-dark-1/5 dark:bg-white/5 rounded-xl flex items-center justify-center mb-3">
-                        <Package className="w-5 h-5 text-dark-1 dark:text-light-1" />
+                <div className="bg-white/[0.03] border border-dark-1/5/5 rounded-2xl p-5 text-left">
+                    <div className="w-10 h-10 bg-dark-1/5/5 rounded-xl flex items-center justify-center mb-3">
+                        <Package className="w-5 h-5 text-dark-11" />
                     </div>
-                    <h3 className="font-serif text-dark-1 dark:text-light-1 mb-1">
+                    <h3 className="font-serif text-dark-11 mb-1">
                         {isDemo ? 'Fulfillment Ready' : 'Ships in 3-5 Days'}
                     </h3>
-                    <p className="text-sm text-dark-1/50 dark:text-light-1/50 font-sans">
+                    <p className="text-sm text-dark-1/501/50 font-sans">
                         {isDemo ? 'Full e-commerce flow is working' : 'Premium packaging, handled with care'}
                     </p>
                 </div>
@@ -189,7 +189,7 @@ function LoadingFallback() {
 
 export default function MerchSuccessPage() {
     return (
-        <main className="min-h-screen bg-light-1 dark:bg-dark-1 flex flex-col">
+        <main className="min-h-screen bg-light-11 flex flex-col">
             <Navbar />
 
             <div className="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24">

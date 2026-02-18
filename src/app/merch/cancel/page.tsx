@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 
 export default function MerchCancelPage() {
     return (
-        <main className="min-h-screen bg-light-1 dark:bg-dark-1 flex flex-col">
+        <main className="min-h-screen bg-light-11 flex flex-col">
             <Navbar />
 
             <div className="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24">
@@ -38,20 +38,20 @@ export default function MerchCancelPage() {
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                     >
-                        <div className="absolute inset-0 bg-dark-1/5 dark:bg-white/5 rounded-3xl rotate-6" />
-                        <div className="absolute inset-0 bg-dark-1/10 dark:bg-white/10 rounded-3xl flex items-center justify-center">
+                        <div className="absolute inset-0 bg-dark-1/5/5 rounded-3xl rotate-6" />
+                        <div className="absolute inset-0 bg-dark-1/10/10 rounded-3xl flex items-center justify-center">
                             <motion.div
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 transition={{ delay: 0.4, type: "spring" }}
                             >
-                                <XCircle className="w-12 h-12 text-dark-1/40 dark:text-light-1/40" />
+                                <XCircle className="w-12 h-12 text-dark-1/401/40" />
                             </motion.div>
                         </div>
                     </motion.div>
 
                     <motion.h1
-                        className="text-4xl md:text-5xl font-serif text-dark-1 dark:text-light-1 mb-4"
+                        className="text-4xl md:text-5xl font-serif text-dark-11 mb-4"
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
@@ -60,7 +60,7 @@ export default function MerchCancelPage() {
                     </motion.h1>
 
                     <motion.p
-                        className="text-lg text-dark-1/60 dark:text-light-1/60 font-sans mb-10 leading-relaxed"
+                        className="text-lg text-dark-1/601/60 font-sans mb-10 leading-relaxed"
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4 }}
@@ -91,20 +91,20 @@ export default function MerchCancelPage() {
 
                     {/* Help Section */}
                     <motion.div
-                        className="bg-white dark:bg-white/[0.03] border border-dark-1/5 dark:border-white/5 rounded-2xl p-6"
+                        className="bg-white/[0.03] border border-dark-1/5/5 rounded-2xl p-6"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
                     >
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-dark-1/5 dark:bg-white/5 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <MessageCircle className="w-5 h-5 text-dark-1 dark:text-light-1" />
+                            <div className="w-12 h-12 bg-dark-1/5/5 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <MessageCircle className="w-5 h-5 text-dark-11" />
                             </div>
                             <div className="text-left">
-                                <h3 className="font-serif text-dark-1 dark:text-light-1 mb-1">Need Help?</h3>
-                                <p className="text-sm text-dark-1/50 dark:text-light-1/50 font-sans">
+                                <h3 className="font-serif text-dark-11 mb-1">Need Help?</h3>
+                                <p className="text-sm text-dark-1/501/50 font-sans">
                                     Reach out at{" "}
-                                    <a href="mailto:support@waa.org" className="text-dark-1 dark:text-light-1 underline underline-offset-2">
+                                    <a href="mailto:support@waa.org" className="text-dark-11 underline underline-offset-2">
                                         support@waa.org
                                     </a>
                                 </p>

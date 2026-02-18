@@ -60,7 +60,7 @@ const FloatingIcon = ({
 }) => {
     return (
         <motion.div
-            className={`absolute pointer-events-none z-[5] text-dark-1/30 dark:text-light-1/30 ${className}`}
+            className={`absolute pointer-events-none z-[5] text-dark-1/301/30 ${className}`}
             initial={{ opacity: 0, scale: 0, rotate: 0 }}
             animate={{
                 opacity: 1,
@@ -84,7 +84,7 @@ const FloatingIcon = ({
 const StatsBadge = ({ number, label, delay }: { number: string, label: string, delay: number }) => {
     return (
         <motion.div
-            className="flex items-center gap-2 bg-dark-1/5 px-4 py-2 rounded-full border border-dark-1/5 bg-white/50 dark:bg-white/5 backdrop-blur-sm"
+            className="flex items-center gap-2 bg-dark-1/5 px-4 py-2 rounded-full border border-dark-1/5 bg-white/50/5 backdrop-blur-sm"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay, duration: 0.5 }}
