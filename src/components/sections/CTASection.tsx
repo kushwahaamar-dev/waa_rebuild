@@ -36,7 +36,7 @@ export function CTASection() {
                         whileHover={{ scale: 1.05 }}
                     >
                         <Zap className="w-4 h-4 text-dark-1" />
-                        Applications Open for Spring 2026
+                        Now Accepting Members
                     </motion.div>
 
                     {/* Headline */}
@@ -53,7 +53,7 @@ export function CTASection() {
 
                     {/* Subtitle */}
                     <p className="text-lg md:text-xl text-dark-1/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Join 200+ students learning blockchain development, building real projects,
+                        Join students learning blockchain development, building real projects,
                         and connecting with industry leaders.
                     </p>
 

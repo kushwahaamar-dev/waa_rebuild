@@ -39,7 +39,7 @@ export function Cart() {
             return;
         }
         if (!email.trim()) {
-            setError('Please enter your email is required for the order');
+            setError('Please enter your email address');
             return;
         }
 
@@ -98,7 +98,7 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
         `.trim();
 
         // recipients
-        const recipients = 'intern@waatech.xyz,kushwahaamar2ak5@gmail.com';
+        const recipients = 'team@waatech.xyz';
 
         if (mode === 'gmail') {
             const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipients}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -146,7 +146,7 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                        className="fixed right-0 top-0 h-full w-full max-w-lg bg-light-1 shadow-2xl z-50 overflow-y-auto"
+                        className="fixed right-0 top-0 h-full w-full max-w-lg bg-light-1 shadow-2xl z-50 overflow-y-auto" data-lenis-prevent
                     >
                         {/* Inner wrapper for proper layout */}
                         <div className="min-h-full flex flex-col">

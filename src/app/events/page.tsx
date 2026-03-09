@@ -183,6 +183,7 @@ export default function EventsPage() {
                                 <iframe
                                     src="https://lu.ma/embed/calendar/cal-G1ZxPHJzz4H3U2C/events"
                                     className="w-full h-[800px] border-none"
+                                    loading="lazy"
                                     allowFullScreen
                                     aria-hidden="false"
                                     tabIndex={0}

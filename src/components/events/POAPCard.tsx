@@ -4,6 +4,7 @@ import { POAPEvent, getPoapDropUrl } from '@/data/poap-events';
 import { motion } from 'framer-motion';
 import { Users, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
 interface POAPCardProps {
@@ -91,10 +92,12 @@ export function POAPCard({ event, index }: POAPCardProps) {
                         {/* POAP Image */}
                         {imageUrl && !imageError ? (
                             <>
-                                <img
+                                <Image
                                     src={imageUrl}
                                     alt={event.name}
-                                    className={`w-full h-full object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                                    fill
+                                    unoptimized
+                                    className={`object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
                                     onLoad={() => setImageLoaded(true)}
                                     onError={() => setImageError(true)}
                                 />

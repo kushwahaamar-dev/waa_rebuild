@@ -6,7 +6,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { AnimatedLink, MagneticButton } from "./MicroInteractions";
+
+import Image from "next/image";
 
 import { CartButton } from "./merch/CartButton";
 
@@ -35,10 +36,13 @@ export function Navbar() {
                     >
                         <Link href="/" className="block">
                             <span className="sr-only">WAA</span>
-                            <img
+                            <Image
                                 src="/images/waa-logo.png"
                                 alt="WAA Logo"
+                                width={120}
+                                height={40}
                                 className="h-10 w-auto object-contain"
+                                priority
                             />
                         </Link>
                     </motion.div>
@@ -142,8 +146,8 @@ export function Navbar() {
                                         href={link.href}
                                         onClick={() => setIsOpen(false)}
                                         className={`block text-lg font-medium py-3 px-2 rounded-lg transition-colors ${pathname === link.href || pathname.startsWith(link.href + "/")
-                                                ? "text-dark-1 bg-dark-1/5 border-l-2 border-dark-1"
-                                                : "text-dark-1 hover:bg-dark-1/5"
+                                            ? "text-dark-1 bg-dark-1/5 border-l-2 border-dark-1"
+                                            : "text-dark-1 hover:bg-dark-1/5"
                                             }`}
                                     >
                                         {link.label}

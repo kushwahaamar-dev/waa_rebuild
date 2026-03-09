@@ -55,9 +55,6 @@ export function MembershipProvider({ children }: { children: ReactNode }) {
                 setIsMember(membershipData.isMember === true);
                 setHasRedeemed(redemptionData.hasRedeemed === true);
 
-                if (membershipData.isMember) {
-                    console.log('WAA Member verified!', redemptionData.hasRedeemed ? '(Package already redeemed)' : '(Package available)');
-                }
             } catch (error) {
                 console.error('Error checking membership:', error);
                 setIsMember(false);

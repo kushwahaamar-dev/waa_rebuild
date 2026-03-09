@@ -55,11 +55,11 @@ const teamMembers: TeamMember[] = [
     },
     {
         id: "5",
-        name: "Shanthan Sudhini",
-        role: "Community Lead",
+        name: "Amar",
+        role: "Lead Developer",
         color: "#6366f1",
-        photo: "/images/team/shantan.avif",
-        socials: { x: "https://twitter.com/Shanthan2307", telegram: "https://t.me/Shanthan2307" }
+        photo: "/images/team/amar.jpeg",
+        socials: { x: "https://x.com/home" }
     },
     {
         id: "6",

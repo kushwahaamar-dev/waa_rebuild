@@ -1,13 +1,37 @@
 "use client"
 
-import { motion, useAnimation, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 // ============================================
 // 1. MAGNETIC TEXT
 // Characters repel/attract cursor
 // ============================================
+
+// Shared mouse position — one listener for all MagneticChar instances
+const mousePos = { x: 0, y: 0 };
+let mousePosListenerCount = 0;
+
+function onMouseMove(e: MouseEvent) {
+    mousePos.x = e.clientX;
+    mousePos.y = e.clientY;
+}
+
 export const MagneticText = ({ text, className = "" }: { text: string, className?: string }) => {
+    // Register/unregister the single shared mousemove listener
+    useEffect(() => {
+        mousePosListenerCount++;
+        if (mousePosListenerCount === 1) {
+            window.addEventListener("mousemove", onMouseMove);
+        }
+        return () => {
+            mousePosListenerCount--;
+            if (mousePosListenerCount === 0) {
+                window.removeEventListener("mousemove", onMouseMove);
+            }
+        };
+    }, []);
+
     return (
         <span className={`inline-block whitespace-nowrap ${className}`}>
             {text.split("").map((char, i) => (
@@ -25,29 +49,32 @@ const MagneticChar = ({ char }: { char: string }) => {
         const element = ref.current;
         if (!element) return;
 
-        const handleMouseMove = (e: MouseEvent) => {
+        let rafId: number;
+
+        const tick = () => {
             const rect = element.getBoundingClientRect();
             const centerX = rect.left + rect.width / 2;
             const centerY = rect.top + rect.height / 2;
 
-            const distanceX = e.clientX - centerX;
-            const distanceY = e.clientY - centerY;
+            const distanceX = mousePos.x - centerX;
+            const distanceY = mousePos.y - centerY;
             const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
 
-            // Trigger radius
             if (distance < 100) {
                 const strength = 0.4;
                 setPosition({
-                    x: distanceX * strength * -1, // Repel
+                    x: distanceX * strength * -1,
                     y: distanceY * strength * -1
                 });
             } else {
-                setPosition({ x: 0, y: 0 });
+                setPosition(prev => (prev.x === 0 && prev.y === 0) ? prev : { x: 0, y: 0 });
             }
+
+            rafId = requestAnimationFrame(tick);
         };
 
-        window.addEventListener("mousemove", handleMouseMove);
-        return () => window.removeEventListener("mousemove", handleMouseMove);
+        rafId = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(rafId);
     }, []);
 
     return (

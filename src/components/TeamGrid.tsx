@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useRef } from "react"
 
 type SocialLinks = {
@@ -44,10 +45,10 @@ const teamMembers: TeamMember[] = [
         socials: { linkedin: "https://www.linkedin.com/in/wyatt-studer", x: "https://twitter.com/WyattStuder" }
     },
     {
-        name: "Shanthan Sudhini",
-        role: "Community Lead",
-        photo: "/images/team/shantan.avif",
-        socials: { x: "https://twitter.com/Shanthan2307", telegram: "https://t.me/Shanthan2307" }
+        name: "Amar",
+        role: "Lead Developer",
+        photo: "/images/team/amar.jpeg",
+        socials: { x: "https://x.com/home" }
     },
     {
         name: "Tara Salman",
@@ -87,13 +88,15 @@ const Avatar = ({ member, size = 100 }: { member: TeamMember, size?: number }) =
                 className="block"
             >
                 <div
-                    className="rounded-full overflow-hidden border-4 border-dark-1/10 group-hover:border-dark-1/30 transition-all duration-300 group-hover:scale-110"
+                    className="relative rounded-full overflow-hidden border-4 border-dark-1/10 group-hover:border-dark-1/30 transition-all duration-300 group-hover:scale-110"
                     style={{ width: size, height: size }}
                 >
-                    <img
+                    <Image
                         src={member.photo}
                         alt={member.name}
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover"
+                        sizes="120px"
                     />
                 </div>
             </Link>
@@ -147,16 +150,6 @@ const RotatingRow = ({ members, direction = "left", speed = 30 }: { members: Tea
 export function TeamGrid() {
     return (
         <div className="w-screen -mx-[50vw] left-1/2 relative">
-            <style jsx global>{`
-                @keyframes scroll {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-33.333%); }
-                }
-                .animate-scroll {
-                    animation: scroll 40s linear infinite;
-                }
-            `}</style>
-
             <div className="overflow-hidden py-20">
                 <div className="flex gap-8 animate-scroll hover:pause">
                     {/* Triple duplication for seamless loop */}

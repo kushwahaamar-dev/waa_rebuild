@@ -2,6 +2,45 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { AsciiNetwork, AsciiChain } from "@/components/AsciiAnimations";
+import Image from "next/image";
+import { Coins, FileCode, Gamepad2, GraduationCap } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "About — WAA",
+    description: "Learn about the Web3 Acceleration Association, Texas Tech's premier student-led nonprofit exploring blockchain, DeFi, NFTs, and smart contracts.",
+};
+
+const focusAreas = [
+    {
+        icon: Coins,
+        title: "DeFi & Trading",
+        description: "Explore decentralized finance protocols, liquidity pools, and algorithmic trading strategies.",
+    },
+    {
+        icon: FileCode,
+        title: "Smart Contracts",
+        description: "Learn Solidity, Move, and Rust to build secure and efficient on-chain applications.",
+    },
+    {
+        icon: Gamepad2,
+        title: "NFTs & Gaming",
+        description: "Create digital collectibles, explore GameFi, and understand token economics.",
+    },
+    {
+        icon: GraduationCap,
+        title: "Research & Education",
+        description: "Publish papers, host seminars, and contribute to blockchain academic discourse.",
+    },
+];
+
+const milestones = [
+    { year: "2022", event: "WAA founded at Texas Tech University" },
+    { year: "2023", event: "First hackathon win, 100+ members reached" },
+    { year: "2024", event: "Partnerships with Coinbase, EigenLayer, Ledger" },
+    { year: "2024", event: "Digital membership NFT launched on Base" },
+    { year: "2026", event: "200+ active members, 74 on-chain NFT holders" },
+];
 
 export default function AboutPage() {
     return (
@@ -21,7 +60,6 @@ export default function AboutPage() {
                         Web3 Acceleration Association is a student-led nonprofit built out of Texas Tech University, focusing on the exploration and expansion of Web3 technologies.
                     </p>
 
-                    {/* ASCII Blockchain Chain Animation */}
                     <div className="mt-12 flex justify-center overflow-x-auto">
                         <AsciiChain blocks={5} />
                     </div>
@@ -48,9 +86,69 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+                {/* Focus Areas */}
+                <section className="mb-32">
+                    <div className="mb-12">
+                        <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">Our Focus</p>
+                        <h2 className="text-4xl md:text-5xl font-serif text-dark-1">
+                            Exploring the Frontiers of <span className="italic">Decentralization</span>
+                        </h2>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {focusAreas.map((area) => (
+                            <div
+                                key={area.title}
+                                className="group bg-white border border-dark-1/10 rounded-2xl p-8 hover:border-dark-1/20 transition-all duration-300 relative overflow-hidden"
+                            >
+                                <div className="absolute top-0 left-0 right-0 h-[2px] bg-dark-1 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                                <div className="w-12 h-12 rounded-xl bg-dark-1/5 border border-dark-1/10 flex items-center justify-center mb-6 text-dark-1/60 group-hover:text-dark-1 transition-colors">
+                                    <area.icon className="w-6 h-6" />
+                                </div>
+                                <h3 className="text-lg font-serif text-dark-1 mb-2">{area.title}</h3>
+                                <p className="text-sm text-dark-1/60 font-sans leading-relaxed">{area.description}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* Timeline */}
+                <section className="mb-32">
+                    <div className="mb-12">
+                        <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">Our Journey</p>
+                        <h2 className="text-4xl md:text-5xl font-serif text-dark-1">
+                            Key <span className="italic">Milestones</span>
+                        </h2>
+                    </div>
+                    <div className="relative">
+                        {/* Vertical line */}
+                        <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-dark-1/10 -translate-x-1/2" />
+
+                        <div className="space-y-12">
+                            {milestones.map((milestone, i) => (
+                                <div
+                                    key={milestone.year}
+                                    className={`relative flex items-center gap-8 ${
+                                        i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                                    }`}
+                                >
+                                    {/* Dot */}
+                                    <div className="absolute left-4 md:left-1/2 w-3 h-3 bg-dark-1 rounded-full -translate-x-1/2 z-10" />
+
+                                    {/* Content */}
+                                    <div className={`ml-12 md:ml-0 md:w-1/2 ${i % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
+                                        <span className="text-xs font-mono uppercase tracking-wider text-dark-1/40">{milestone.year}</span>
+                                        <p className="text-lg font-sans text-dark-1 mt-1">{milestone.event}</p>
+                                    </div>
+                                    <div className="hidden md:block md:w-1/2" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* Info Grid */}
                 <section className="mb-24">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/5 border border-dark-1/10 rounded-2xl p-12 shadow-sm">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white border border-dark-1/10 rounded-2xl p-12 shadow-sm">
                         <div>
                             <h3 className="font-serif text-2xl mb-2">Location</h3>
                             <p className="text-dark-1/60 font-sans">Texas Tech University<br />Lubbock, TX</p>
@@ -60,13 +158,15 @@ export default function AboutPage() {
                             <p className="text-dark-1/60 font-sans">Student-led Nonprofit</p>
                         </div>
                         <div className="flex flex-col items-center">
-                            <img
+                            <Image
                                 src="/images/mascot.jpeg"
                                 alt="WAA Mascot"
+                                width={64}
+                                height={64}
                                 className="w-16 h-16 rounded-xl mb-3 border-2 border-dark-1/10 hover:scale-110 hover:rotate-3 transition-transform duration-300"
                             />
                             <h3 className="font-serif text-2xl mb-2">Mascot</h3>
-                            <p className="text-dark-1/60 font-sans">Red Raiders</p>
+                            <p className="text-dark-1/60 font-sans">Bullish</p>
                         </div>
                     </div>
                 </section>

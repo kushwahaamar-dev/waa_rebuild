@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TeamGrid } from "@/components/TeamGrid";
 import { TerminalTyping } from "@/components/AsciiAnimations";
+
+export const metadata: Metadata = {
+    title: "Team — WAA",
+    description: "Meet the team behind WAA — student leaders, advisors, and builders driving Web3 innovation at Texas Tech.",
+};
 
 export default function TeamPage() {
     return (

@@ -12,7 +12,7 @@ export function ConsoleSignature() {
    
    Interested in how this was built?
    Crafted by Amar (linkedin.com/in/kushwaha-amar)
-   Join us: waa.ttu.edu/join
+   Join us: waatech.xyz/join
 
    [ARCHITECTURAL_MINIMALISM_V2.0.0_LOADED]
         `;

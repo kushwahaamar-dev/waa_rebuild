@@ -1,106 +1,53 @@
 "use client"
 
-import { ArrowRight, Sparkles, Bitcoin, Blocks, Coins, Wallet, Shield, Hexagon, Zap, Globe } from "lucide-react";
-import { Button } from "../ui/button";
-import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { ParticleNetwork } from "../ParticleNetwork";
+import { ArrowRight } from "lucide-react"
+import { Button } from "../ui/button"
+import Link from "next/link"
+import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion"
+import { useRef } from "react"
+import { ParticleNetwork } from "../ParticleNetwork"
+import { MagneticButton } from "@/components/MicroInteractions"
 
-// Magnetic Button Component
-const MagneticButton = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const springConfig = { damping: 15, stiffness: 150 };
-    const springX = useSpring(x, springConfig);
-    const springY = useSpring(y, springConfig);
-
-    const handleMouseMove = (e: React.MouseEvent) => {
-        if (!ref.current) return;
-        const rect = ref.current.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        x.set((e.clientX - centerX) * 0.3);
-        y.set((e.clientY - centerY) * 0.3);
-    };
-
-    const handleMouseLeave = () => {
-        x.set(0);
-        y.set(0);
-    };
+// Word-by-word reveal animation
+function AnimatedHeadline({ children, className = "" }: { children: string; className?: string }) {
+    const words = children.split(" ")
 
     return (
-        <motion.div
-            ref={ref}
-            className={className}
-            style={{ x: springX, y: springY }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-        >
-            {children}
-        </motion.div>
-    );
-};
-
-// Floating Decorative Icons with custom icon support
-const FloatingIcon = ({
-    delay = 0,
-    className = "",
-    icon: Icon = Sparkles,
-    size = "w-6 h-6",
-    rotate = 0
-}: {
-    delay?: number,
-    className?: string,
-    icon?: React.ComponentType<{ className?: string }>,
-    size?: string,
-    rotate?: number
-}) => {
-    return (
-        <motion.div
-            className={`absolute pointer-events-none z-[5] text-dark-1/301/30 ${className}`}
-            initial={{ opacity: 0, scale: 0, rotate: 0 }}
-            animate={{
-                opacity: 1,
-                scale: 1,
-                rotate: rotate,
-                y: [0, -12, 0],
-            }}
-            transition={{
-                opacity: { delay, duration: 0.5 },
-                scale: { delay, duration: 0.5, type: "spring" },
-                rotate: { delay, duration: 0.5 },
-                y: { delay: delay + 0.5, duration: 4 + Math.random() * 2, repeat: Infinity, ease: "easeInOut" }
-            }}
-        >
-            <Icon className={size} />
-        </motion.div>
-    );
-};
-
-// Stats Badge
-const StatsBadge = ({ number, label, delay }: { number: string, label: string, delay: number }) => {
-    return (
-        <motion.div
-            className="flex items-center gap-2 bg-dark-1/5 px-4 py-2 rounded-full border border-dark-1/5 bg-white/50/5 backdrop-blur-sm"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay, duration: 0.5 }}
-        >
-            <span className="text-lg font-bold text-dark-1">{number}</span>
-            <span className="text-sm text-dark-1/60">{label}</span>
-        </motion.div>
-    );
-};
+        <span className={className}>
+            {words.map((word, i) => (
+                <span key={i} className="inline-block overflow-hidden">
+                    <motion.span
+                        className="inline-block"
+                        initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
+                        animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                        transition={{
+                            duration: 0.8,
+                            delay: 0.3 + i * 0.08,
+                            ease: [0.25, 0.1, 0.25, 1],
+                        }}
+                    >
+                        {word}
+                    </motion.span>
+                    {i < words.length - 1 && <span className="inline-block w-[0.3em]" />}
+                </span>
+            ))}
+        </span>
+    )
+}
 
 export function Hero() {
-    const [mounted, setMounted] = useState(false);
+    const sectionRef = useRef<HTMLElement>(null)
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start start", "end start"],
+    })
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    // Scroll-driven parallax: content fades and scales as you scroll
+    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+    const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95])
+    const y = useTransform(scrollYProgress, [0, 0.5], [0, 60])
+    const blurValue = useTransform(scrollYProgress, [0, 0.4], [0, 10])
+    const filter = useMotionTemplate`blur(${blurValue}px)`
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -108,111 +55,98 @@ export function Hero() {
             opacity: 1,
             transition: {
                 staggerChildren: 0.15,
-                delayChildren: 0.2,
-            }
-        }
-    };
+                delayChildren: 0.1,
+            },
+        },
+    }
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 40 },
+        hidden: { opacity: 0, y: 30 },
         visible: {
             opacity: 1,
             y: 0,
             transition: {
                 type: "spring" as const,
-                damping: 20,
-                stiffness: 100
-            }
-        }
-    };
+                damping: 25,
+                stiffness: 100,
+            },
+        },
+    }
 
     return (
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent">
-            {/* Particle Network */}
-            <ParticleNetwork />
+        <section
+            ref={sectionRef}
+            className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        >
+            {/* Particle Network — reduced to atmospheric */}
+            <div className="opacity-30">
+                <ParticleNetwork />
+            </div>
 
-            {/* Web3/Crypto Floating Decorative Elements */}
-            {mounted && (
-                <>
-                    {/* Original sparkles */}
-                    <FloatingIcon delay={1} className="top-1/4 left-[10%]" icon={Sparkles} />
-                    <FloatingIcon delay={1.2} className="top-1/3 right-[15%]" icon={Sparkles} />
-
-                    {/* Bitcoin icons */}
-                    <FloatingIcon delay={0.8} className="top-[15%] left-[5%]" icon={Bitcoin} size="w-8 h-8" rotate={15} />
-                    <FloatingIcon delay={1.8} className="bottom-[20%] right-[8%]" icon={Bitcoin} size="w-10 h-10" rotate={-10} />
-
-                    {/* Ethereum-style hexagons */}
-                    <FloatingIcon delay={1.1} className="top-[20%] right-[5%]" icon={Hexagon} size="w-12 h-12" rotate={30} />
-                    <FloatingIcon delay={1.5} className="bottom-[35%] left-[8%]" icon={Hexagon} size="w-6 h-6" rotate={-15} />
-
-                    {/* Blockchain blocks */}
-                    <FloatingIcon delay={1.3} className="top-[40%] left-[3%]" icon={Blocks} size="w-9 h-9" rotate={12} />
-                    <FloatingIcon delay={1.7} className="top-[25%] right-[25%]" icon={Blocks} size="w-7 h-7" rotate={-8} />
-
-                    {/* Wallet */}
-                    <FloatingIcon delay={0.9} className="bottom-[25%] left-[15%]" icon={Wallet} size="w-8 h-8" rotate={5} />
-                    <FloatingIcon delay={2.0} className="top-[50%] right-[3%]" icon={Wallet} size="w-6 h-6" rotate={-20} />
-
-                    {/* Coins */}
-                    <FloatingIcon delay={1.4} className="bottom-[40%] right-[20%]" icon={Coins} size="w-7 h-7" rotate={-12} />
-                    <FloatingIcon delay={2.2} className="top-[60%] left-[6%]" icon={Coins} size="w-9 h-9" rotate={18} />
-
-                    {/* Security/Shield */}
-                    <FloatingIcon delay={1.6} className="top-[12%] left-[30%]" icon={Shield} size="w-6 h-6" rotate={0} />
-                    <FloatingIcon delay={2.1} className="bottom-[15%] right-[30%]" icon={Shield} size="w-8 h-8" rotate={10} />
-
-                    {/* Globe (decentralized) */}
-                    <FloatingIcon delay={1.9} className="top-[35%] right-[10%]" icon={Globe} size="w-10 h-10" rotate={-5} />
-
-                    {/* Zap (fast transactions) */}
-                    <FloatingIcon delay={2.3} className="bottom-[30%] left-[25%]" icon={Zap} size="w-5 h-5" rotate={22} />
-                    <FloatingIcon delay={1.0} className="top-[55%] right-[18%]" icon={Zap} size="w-7 h-7" rotate={-15} />
-                </>
-            )}
-
-            {/* Content Layer */}
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20 pb-16">
+            {/* Content Layer with scroll parallax */}
+            <motion.div
+                className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16"
+                style={{ opacity, scale, y, filter }}
+            >
                 <motion.div
-                    className="text-center max-w-4xl mx-auto"
+                    className="text-center max-w-5xl mx-auto"
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
                 >
                     {/* Badge */}
-                    <motion.div variants={itemVariants} className="mb-8">
+                    <motion.div variants={itemVariants} className="mb-10">
                         <motion.span
-                            className="inline-flex items-center gap-2 bg-dark-1/5 text-dark-1/80 px-4 py-2 rounded-full text-sm font-medium border border-dark-1/5"
+                            className="inline-flex items-center gap-2 bg-dark-1/5 text-dark-1/70 px-5 py-2.5 rounded-full text-sm font-mono border border-dark-1/5"
                             whileHover={{ scale: 1.05 }}
                         >
                             <span className="w-2 h-2 bg-dark-1 rounded-full animate-pulse" />
-                            Texas Tech's Premier Web3 Organization
+                            Texas Tech&apos;s Premier Web3 Organization
                         </motion.span>
                     </motion.div>
 
-                    {/* Main Headline */}
+                    {/* Main Headline — editorial scale */}
                     <motion.h1
                         variants={itemVariants}
-                        className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-serif text-dark-1 leading-[0.9] tracking-tight mb-8"
+                        className="font-serif text-dark-1 leading-[0.9] tracking-tight mb-10"
+                        style={{ fontSize: "clamp(3.5rem, 10vw, 10rem)" }}
                     >
-                        <span className="block">Embrace</span>
-                        <span className="block">
-                            the{" "}
+                        <AnimatedHeadline>Embrace</AnimatedHeadline>
+                        <br />
+                        <span className="inline-block overflow-hidden">
                             <motion.span
-                                className="italic text-dark-1"
-                                animate={{ opacity: [0.8, 1, 0.8] }}
-                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                                className="inline-block"
+                                initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
+                                animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                                transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                            >
+                                the{" "}
+                            </motion.span>
+                        </span>
+                        <span className="inline-block overflow-hidden">
+                            <motion.span
+                                className="inline-block italic"
+                                initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
+                                animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                                transition={{ duration: 0.8, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                             >
                                 Future
                             </motion.span>
-                            <span className="text-dark-1">.</span>
                         </span>
+                        <motion.span
+                            className="text-dark-1"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.8 }}
+                        >
+                            .
+                        </motion.span>
                     </motion.h1>
 
                     {/* Subtitle */}
                     <motion.p
                         variants={itemVariants}
-                        className="text-xl md:text-2xl text-dark-1/60 font-sans max-w-2xl mx-auto leading-relaxed mb-12"
+                        className="text-xl md:text-2xl text-dark-1/60 font-sans max-w-2xl mx-auto leading-relaxed mb-14"
                     >
                         Learn blockchain. Build projects. Connect with innovators.
                         <br />
@@ -222,7 +156,7 @@ export function Hero() {
                     {/* CTA Buttons */}
                     <motion.div
                         variants={itemVariants}
-                        className="flex flex-wrap justify-center gap-4 mb-16"
+                        className="flex flex-wrap justify-center gap-4"
                     >
                         <MagneticButton>
                             <Link href="/join">
@@ -260,16 +194,6 @@ export function Hero() {
                             </Link>
                         </MagneticButton>
                     </motion.div>
-
-                    {/* Stats Row */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-wrap justify-center gap-4"
-                    >
-                        <StatsBadge number="200+" label="Active Members" delay={1.2} />
-                        <StatsBadge number="15+" label="Projects Built" delay={1.4} />
-                        <StatsBadge number="50+" label="Events Hosted" delay={1.6} />
-                    </motion.div>
                 </motion.div>
 
                 {/* Scroll Indicator */}
@@ -277,7 +201,7 @@ export function Hero() {
                     className="absolute bottom-8 left-1/2 -translate-x-1/2"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 2 }}
+                    transition={{ delay: 1.5 }}
                 >
                     <motion.div
                         className="w-6 h-10 border-2 border-dark-1/20 rounded-full flex items-start justify-center p-1"
@@ -291,7 +215,7 @@ export function Hero() {
                         />
                     </motion.div>
                 </motion.div>
-            </div>
+            </motion.div>
         </section>
-    );
+    )
 }

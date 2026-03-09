@@ -10,7 +10,7 @@ export function FeatureGrid() {
     return (
         <section className="py-24 max-w-7xl mx-auto relative z-10 px-4 sm:px-6 lg:px-8">
             {/* Asymmetric Bento Grid - 6 columns for more flexibility */}
-            <div className="grid grid-cols-1 md:grid-cols-6 border-t border-l border-dark-1/10 bg-white/50/5 backdrop-blur-sm">
+            <div className="grid grid-cols-1 md:grid-cols-6 border-t border-l border-dark-1/10 bg-white/50 backdrop-blur-sm">
 
                 {/* Row 1: college.xyz - Wide card with logo at TOP */}
                 <Link
@@ -18,14 +18,14 @@ export function FeatureGrid() {
                     target="_blank"
                     className={cn(
                         "group relative p-8 md:p-10 border-r border-b border-dark-1/10 transition-all duration-300",
-                        "hover:bg-dark-1 hover:text-light-111 overflow-hidden bg-grid-pattern",
+                        "hover:bg-dark-1 hover:text-light-1 overflow-hidden bg-grid-pattern",
                         "md:col-span-6 min-h-[280px] flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
                     )}
                 >
                     {/* Left: Logo and Content */}
                     <div className="relative z-10 flex-1">
                         <div className="flex items-center gap-4 mb-6">
-                            <div className="w-10 h-10 rounded-lg bg-dark-1/51/5 group-hover:bg-light-1/101/10 flex items-center justify-center transition-colors">
+                            <div className="w-10 h-10 rounded-lg bg-dark-1/5 group-hover:bg-light-1/10 flex items-center justify-center transition-colors">
                                 <Rocket className="w-5 h-5" />
                             </div>
                             {/* college.xyz pixel-style logo */}
@@ -54,7 +54,7 @@ export function FeatureGrid() {
 
                     {/* Right: ASCII Animation */}
                     <div className="absolute right-4 md:right-12 bottom-4 md:top-1/2 md:-translate-y-1/2 pointer-events-none grayscale group-hover:grayscale-0 transition-all duration-300">
-                        <div className="text-dark-1/15 group-hover:text-light-1/201/151/20">
+                        <div className="text-dark-1/15 group-hover:text-light-1/20">
                             <AsciiCollegeXYZ className="scale-[1.8] md:scale-[2.5]" />
                         </div>
                     </div>
@@ -66,7 +66,7 @@ export function FeatureGrid() {
                     target="_blank"
                     className={cn(
                         "group relative p-8 md:p-12 border-r border-b border-dark-1/10 transition-all duration-300",
-                        "hover:bg-dark-1 hover:text-light-111 overflow-hidden bg-grid-pattern",
+                        "hover:bg-dark-1 hover:text-light-1 overflow-hidden bg-grid-pattern",
                         "flex flex-col justify-between",
                         "md:col-span-4 lg:row-span-2 min-h-[350px] lg:min-h-[450px]"
                     )}
@@ -74,7 +74,7 @@ export function FeatureGrid() {
                     {/* Content */}
                     <div className="relative z-10">
                         <div className="flex items-center gap-4 mb-6">
-                            <div className="text-dark-1 group-hover:text-light-11 transition-colors">
+                            <div className="text-dark-1 group-hover:text-light-1 transition-colors">
                                 <Trophy className="w-5 h-5" />
                             </div>
                             {/* MBC Logo */}
@@ -97,7 +97,7 @@ export function FeatureGrid() {
 
                     {/* ASCII Background */}
                     <div className="absolute right-4 bottom-4 pointer-events-none grayscale group-hover:grayscale-0 transition-all duration-300">
-                        <div className="text-dark-1/10 group-hover:text-light-1/101/101/10">
+                        <div className="text-dark-1/10 group-hover:text-light-1/10">
                             <AsciiIsometricBuild className="scale-[4] opacity-100 lg:opacity-40 lg:group-hover:opacity-100 transition-opacity duration-700" />
                         </div>
                     </div>
@@ -118,21 +118,21 @@ export function FeatureGrid() {
                     href="/join"
                     className={cn(
                         "group relative p-8 md:p-12 border-r border-b border-dark-1/10 transition-all duration-300",
-                        "hover:bg-dark-1 hover:text-light-111 overflow-hidden bg-grid-pattern",
+                        "hover:bg-dark-1 hover:text-light-1 overflow-hidden bg-grid-pattern",
                         "flex flex-col justify-between",
                         "md:col-span-2 min-h-[200px]"
                     )}
                 >
                     {/* ASCII Background - Full coverage */}
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none grayscale group-hover:grayscale-0 transition-all duration-300">
-                        <div className="text-dark-1/10 group-hover:text-light-1/101/101/10">
+                        <div className="text-dark-1/10 group-hover:text-light-1/10">
                             <AsciiFluxCard className="scale-[3] md:scale-[4] opacity-100 lg:opacity-40 lg:group-hover:opacity-70 transition-opacity duration-700" />
                         </div>
                     </div>
 
                     {/* Content */}
                     <div className="relative z-10">
-                        <div className="mb-6 text-dark-1 group-hover:text-light-11 transition-colors">
+                        <div className="mb-6 text-dark-1 group-hover:text-light-1 transition-colors">
                             <Box className="w-5 h-5" />
                         </div>
                         <h3 className="text-2xl font-serif mb-3 leading-tight">Digital Membership</h3>
@@ -172,14 +172,14 @@ function FeatureCard({
             target={isExternal ? "_blank" : undefined}
             className={cn(
                 "group relative p-8 md:p-12 border-r border-b border-dark-1/10 transition-all duration-300",
-                "hover:bg-dark-1 hover:text-light-111 overflow-hidden bg-grid-pattern",
+                "hover:bg-dark-1 hover:text-light-1 overflow-hidden bg-grid-pattern",
                 "flex flex-col justify-between",
                 className
             )}
         >
             {/* Content */}
             <div className="relative z-10">
-                <div className="mb-6 text-dark-1 group-hover:text-light-11 transition-colors">
+                <div className="mb-6 text-dark-1 group-hover:text-light-1 transition-colors">
                     {icon}
                 </div>
                 <h3 className="text-2xl font-serif mb-3 leading-tight">{title}</h3>
@@ -193,7 +193,7 @@ function FeatureCard({
 
             {/* ASCII Background */}
             <div className="absolute right-4 bottom-4 pointer-events-none grayscale group-hover:grayscale-0 transition-all duration-300">
-                <div className="text-dark-1/10 group-hover:text-light-1/101/101/10">
+                <div className="text-dark-1/10 group-hover:text-light-1/10">
                     {ascii}
                 </div>
             </div>

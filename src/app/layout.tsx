@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import dynamic from "next/dynamic";
 import "./globals.css";
 import { GridBackground } from "@/components/GridBackground";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const fraunces = Fraunces({
   variable: "--font-serif",
@@ -25,15 +28,29 @@ export const metadata: Metadata = {
   title: "WAA - Web3 Acceleration Association",
   description: "Educate. Innovate. Connect. The student-led nonprofit accelerating Web3 adoption at Texas Tech.",
   icons: {
-    icon: "/images/waa-logo.png",
-    shortcut: "/images/waa-logo.png",
-    apple: "/images/waa-logo.png",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: "WAA — Web3 Acceleration Association",
+    description: "Texas Tech's student-led Web3 organization. Learn blockchain, build projects, connect with innovators.",
+    url: "https://waatech.xyz",
+    siteName: "WAA",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "WAA — Web3 Acceleration Association",
+    description: "Texas Tech's student-led Web3 organization.",
+    creator: "@ttu_waa",
   },
 };
 
-import { KonamiMatrix } from "@/components/EasterEggs/KonamiMatrix";
-import { ColorIsBlue } from "@/components/EasterEggs/ColorIsBlue";
-import { BullishForm } from "@/components/EasterEggs/BullishForm";
+const KonamiMatrix = dynamic(() => import("@/components/EasterEggs/KonamiMatrix").then(mod => ({ default: mod.KonamiMatrix })));
+const ColorIsBlue = dynamic(() => import("@/components/EasterEggs/ColorIsBlue").then(mod => ({ default: mod.ColorIsBlue })));
+const BullishForm = dynamic(() => import("@/components/EasterEggs/BullishForm").then(mod => ({ default: mod.BullishForm })));
 import { ConsoleSignature } from "@/components/EasterEggs/ConsoleSignature";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -52,6 +69,10 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable} antialiased bg-light-1 text-dark-1 font-sans selection:bg-dark-1 selection:text-light-1`}
       >
+        <a href="#main-content" className="skip-to-content">
+          Skip to content
+        </a>
+        <ScrollProgress />
         <Web3Provider>
           <MembershipProvider>
             <ConsoleSignature />
@@ -59,9 +80,11 @@ export default function RootLayout({
             <ColorIsBlue />
             <BullishForm />
             <GridBackground />
-            <div className="relative z-10">
-              {children}
-            </div>
+            <SmoothScroll>
+              <div id="main-content" className="relative z-10">
+                {children}
+              </div>
+            </SmoothScroll>
             <Cart />
             <Analytics />
             <SpeedInsights />

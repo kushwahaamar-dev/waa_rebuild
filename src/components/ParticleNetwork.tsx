@@ -1,12 +1,20 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { useScroll, useTransform, motion } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
+import { useReducedMotion } from "framer-motion"
 
 export const ParticleNetwork = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null)
+    const prefersReducedMotion = useReducedMotion()
+    const [isMobile, setIsMobile] = useState(false)
 
     useEffect(() => {
+        setIsMobile(window.innerWidth < 768)
+    }, [])
+
+    useEffect(() => {
+        if (prefersReducedMotion || isMobile) return
+
         const canvas = canvasRef.current
         if (!canvas) return
         const ctx = canvas.getContext("2d")
@@ -102,7 +110,9 @@ export const ParticleNetwork = () => {
             window.removeEventListener("resize", handleResize)
             cancelAnimationFrame(animationFrameId)
         }
-    }, [])
+    }, [prefersReducedMotion, isMobile])
+
+    if (prefersReducedMotion || isMobile) return null
 
     return (
         <canvas

@@ -101,10 +101,10 @@ export function StatsSection() {
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-                    <StatItem number={200} suffix="+" label="Active Members" delay={0.1} />
-                    <StatItem number={15} suffix="+" label="Projects Built" delay={0.2} />
+                    <StatItem number={74} suffix="+" label="NFT Holders" delay={0.1} />
+                    <StatItem number={10} suffix="" label="Projects Built" delay={0.2} />
                     <StatItem number={50} suffix="+" label="Events Hosted" delay={0.3} />
-                    <StatItem number={5} label="Hackathon Wins" delay={0.4} />
+                    <StatItem number={4} suffix="" label="Years Active" delay={0.4} />
                 </div>
 
                 {/* Decorative Line */}

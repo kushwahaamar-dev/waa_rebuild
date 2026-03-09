@@ -5,6 +5,7 @@ import { useCartStore } from '@/store/cartStore';
 import { Button } from '@/components/ui/button';
 import { Plus, Check, Gift } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { useState } from 'react';
 
 interface ProductCardProps {
@@ -45,15 +46,21 @@ export function ProductCard({ product }: ProductCardProps) {
             <div className="relative bg-white border border-dark-1/10 rounded-2xl overflow-hidden">
                 {/* Product Image */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-dark-1/[0.02] to-dark-1/[0.05]">
-                    <motion.img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-full h-full object-cover"
+                    <motion.div
+                        className="w-full h-full relative"
                         animate={{
                             scale: isHovered ? 1.08 : 1,
                         }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                    />
+                    >
+                        <Image
+                            src={product.image}
+                            alt={product.name}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                    </motion.div>
 
                     {/* Overlay Gradient */}
                     <div className="absolute inset-0 bg-gradient-to-t from-dark-1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

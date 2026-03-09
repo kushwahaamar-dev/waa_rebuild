@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Flame, Gem, Heart, Lightbulb, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 import { TerminalTyping, AsciiRocket } from "@/components/AsciiAnimations";
+import Image from "next/image";
 
 export default function JoinPage() {
     return (
@@ -42,11 +43,13 @@ export default function JoinPage() {
 
                     <div className="hidden lg:flex items-center justify-center">
                         <div className="relative">
-                            <div className="w-64 h-64 rounded-3xl overflow-hidden border-4 border-dark-1/10 shadow-2xl hover:scale-105 hover:-rotate-2 transition-all duration-500">
-                                <img
+                            <div className="relative w-64 h-64 rounded-3xl overflow-hidden border-4 border-dark-1/10 shadow-2xl hover:scale-105 hover:-rotate-2 transition-all duration-500">
+                                <Image
                                     src="/images/mascot.jpeg"
                                     alt="WAA Mascot"
-                                    className="w-full h-full object-cover"
+                                    fill
+                                    className="object-cover"
+                                    sizes="256px"
                                 />
                             </div>
                             <div className="absolute -bottom-3 -right-3 bg-dark-1 text-light-1 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider shadow-lg">
@@ -175,7 +178,7 @@ export default function JoinPage() {
                         <Heart className="w-10 h-10 mb-6 text-light-1" />
                         <h3 className="text-3xl font-serif mb-4">Donate to WAA</h3>
                         <p className="text-light-1/70 mb-8 leading-relaxed font-sans">
-                            As a nonprofit, WAA greatly values your support. If your looking into doing more than mininting our nft we are open to bigger donations through things like crypto and of course we accept other forms.
+                            As a nonprofit, WAA greatly values your support. If you're looking to do more than minting our NFT, we are open to bigger donations through crypto and of course we accept other forms.
                         </p>
                         <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfrmQAS9TV810ER8BOk-Z34Bv-aSL78ZCrOmDu3f5j94rc9AQ/viewform" target="_blank">
                             <Button variant="secondary" className="rounded-full bg-light-1 text-dark-1 hover:bg-light-1/90">
