@@ -1,66 +1,72 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from "next/server";
+import {
+    BASE_RPC_URL,
+    BoundedTtlCache,
+    MEMBERSHIP_TOKEN_IDS,
+    type JsonRpcResult,
+    type MembershipCheckResult,
+    buildMembershipRpcBatch,
+    isValidEthAddress,
+    normalizeEthAddress,
+    resolveMembershipFromBatch,
+} from "@/lib/membership";
 
-// WAA Membership NFT Contract on Base
-const WAA_MEMBERSHIP_CONTRACT = "0x9b931844FbaA55Bd8E709909468DA0aD2be26052";
+const membershipCache = new BoundedTtlCache<string, MembershipCheckResult>(500, 60_000);
+const inFlightChecks = new Map<string, Promise<MembershipCheckResult>>();
+
+async function fetchMembershipFromRpc(address: string): Promise<MembershipCheckResult> {
+    const batch = buildMembershipRpcBatch(address, MEMBERSHIP_TOKEN_IDS);
+    const response = await fetch(BASE_RPC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(batch),
+    });
+
+    if (!response.ok) {
+        throw new Error(`Base RPC HTTP ${response.status}`);
+    }
+
+    const payload = await response.json();
+    const results: JsonRpcResult[] = Array.isArray(payload) ? payload : [payload];
+    return resolveMembershipFromBatch(address, results, MEMBERSHIP_TOKEN_IDS);
+}
 
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
-    const address = searchParams.get('address');
+    const address = searchParams.get("address");
 
     if (!address) {
-        return NextResponse.json({ error: 'Address required' }, { status: 400 });
+        return NextResponse.json({ error: "Address required" }, { status: 400 });
+    }
+
+    if (!isValidEthAddress(address)) {
+        return NextResponse.json({ error: "Invalid Ethereum address" }, { status: 400 });
+    }
+
+    const cacheKey = normalizeEthAddress(address);
+    const cached = membershipCache.get(cacheKey);
+    if (cached) {
+        return NextResponse.json({ ...cached, address });
     }
 
     try {
-        // Token ID 2 is the WAA Membership token (confirmed from screenshot)
-        const tokenIdsToCheck = [
-            "0x2",       // Token ID 2 - THE CORRECT ONE!
-            "0x1",       // Token ID 1 (fallback)
-        ];
-
-        const baseRpcUrl = "https://mainnet.base.org";
-
-        for (const tokenIdHex of tokenIdsToCheck) {
-            // Encode balanceOf(address,uint256) call
-            const paddedAddress = address.slice(2).toLowerCase().padStart(64, '0');
-            const paddedTokenId = tokenIdHex.slice(2).padStart(64, '0');
-            const data = `0x00fdd58e${paddedAddress}${paddedTokenId}`; // balanceOf selector
-
-            const response = await fetch(baseRpcUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    jsonrpc: '2.0',
-                    id: 1,
-                    method: 'eth_call',
-                    params: [
-                        {
-                            to: WAA_MEMBERSHIP_CONTRACT,
-                            data: data,
-                        },
-                        'latest',
-                    ],
-                }),
-            });
-
-            const result = await response.json();
-
-            if (result.result && result.result !== '0x0000000000000000000000000000000000000000000000000000000000000000') {
-                const balance = parseInt(result.result, 16);
-                if (balance > 0) {
-                    return NextResponse.json({
-                        isMember: true,
-                        balance,
-                        tokenId: parseInt(tokenIdHex, 16),
-                        address
-                    });
-                }
-            }
+        let pending = inFlightChecks.get(cacheKey);
+        if (!pending) {
+            pending = fetchMembershipFromRpc(address)
+                .then((result) => {
+                    membershipCache.set(cacheKey, result);
+                    return result;
+                })
+                .finally(() => {
+                    inFlightChecks.delete(cacheKey);
+                });
+            inFlightChecks.set(cacheKey, pending);
         }
 
-        return NextResponse.json({ isMember: false, address });
+        const result = await pending;
+        return NextResponse.json({ ...result, address });
     } catch (error) {
-        console.error('Error checking membership:', error);
-        return NextResponse.json({ error: 'Failed to check membership' }, { status: 500 });
+        console.error("Error checking membership:", error);
+        return NextResponse.json({ error: "Failed to check membership" }, { status: 500 });
     }
 }

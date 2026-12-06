@@ -6,9 +6,10 @@ import { ExternalLink, Users, ArrowRightLeft, Wallet, ChevronDown, ChevronUp } f
 import Link from "next/link"
 import Image from "next/image"
 
-const CONTRACT = "0x9b931844FbaA55Bd8E709909468DA0aD2be26052"
+import { WAA_MEMBERSHIP_CONTRACT } from "@/lib/membership"
+
 const BLOCKSCOUT_API = "https://base.blockscout.com/api/v2"
-const BASESCAN_URL = `https://basescan.org/token/${CONTRACT}`
+const BASESCAN_URL = `https://basescan.org/token/${WAA_MEMBERSHIP_CONTRACT}`
 
 interface TokenInstance {
     id: string
@@ -72,9 +73,9 @@ export function NFTWidget() {
         async function fetchData() {
             try {
                 const [countersRes, instancesRes, transfersRes] = await Promise.all([
-                    fetch(`${BLOCKSCOUT_API}/tokens/${CONTRACT}/counters`),
-                    fetch(`${BLOCKSCOUT_API}/tokens/${CONTRACT}/instances`),
-                    fetch(`${BLOCKSCOUT_API}/tokens/${CONTRACT}/transfers?type=ERC-1155`),
+                    fetch(`${BLOCKSCOUT_API}/tokens/${WAA_MEMBERSHIP_CONTRACT}/counters`),
+                    fetch(`${BLOCKSCOUT_API}/tokens/${WAA_MEMBERSHIP_CONTRACT}/instances`),
+                    fetch(`${BLOCKSCOUT_API}/tokens/${WAA_MEMBERSHIP_CONTRACT}/transfers?type=ERC-1155`),
                 ])
 
                 const counters = await countersRes.json()

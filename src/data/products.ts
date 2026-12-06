@@ -101,10 +101,6 @@ export const products: Product[] = [
     },
 ];
 
-export function getProductById(id: string): Product | undefined {
-    return products.find(p => p.id === id);
-}
-
 export function getProductsByCategory(category: Product['category']): Product[] {
     return products.filter(p => p.category === category);
 }

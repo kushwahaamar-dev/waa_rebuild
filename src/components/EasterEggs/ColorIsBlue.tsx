@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { computeWheelTargetRotation, lerpHexColor } from "@/lib/easterEgg";
+import { useSecretCode } from "./useSecretCode";
 
 const WHEEL_COLORS = [
     "#FF0000", // Red
@@ -23,32 +25,16 @@ const WHEEL_COLORS = [
 type Phase = "idle" | "spinning" | "landed" | "sike" | "video";
 
 const ALL_BLUE = WHEEL_COLORS.map(() => "#0047FF");
-
-function lerpColor(a: string, b: string, t: number): string {
-    const parse = (hex: string) => [
-        parseInt(hex.slice(1, 3), 16),
-        parseInt(hex.slice(3, 5), 16),
-        parseInt(hex.slice(5, 7), 16),
-    ];
-    const [r1, g1, b1] = parse(a);
-    const [r2, g2, b2] = parse(b);
-    const r = Math.round(r1 + (r2 - r1) * t);
-    const g = Math.round(g1 + (g2 - g1) * t);
-    const bl = Math.round(b1 + (b2 - b1) * t);
-    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${bl.toString(16).padStart(2, '0')}`;
-}
+const SECRET_CODE = ["c", "o", "l", "o", "r", "i", "s", "b", "l", "u", "e"] as const;
+const ORANGE_SLICE_INDEX = 2;
 
 export function ColorIsBlue() {
     const [phase, setPhase] = useState<Phase>("idle");
-    const [sequence, setSequence] = useState<string[]>([]);
-    const [rotation, setRotation] = useState(0);
     const [showText, setShowText] = useState(false);
     const [sikeText, setSikeText] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const finalRotationRef = useRef(0);
-
-    const secretCode = ["c", "o", "l", "o", "r", "i", "s", "b", "l", "u", "e"];
 
     // Draw color wheel on canvas with custom colors
     const drawWheel = useCallback((ctx: CanvasRenderingContext2D, size: number, rot: number, colors: string[] = WHEEL_COLORS) => {
@@ -89,22 +75,7 @@ export function ColorIsBlue() {
         ctx.stroke();
     }, []);
 
-    // Listen for secret code
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (phase !== "idle") return;
-            if (!e.key) return;
-            setSequence(prev => {
-                const updated = [...prev, e.key.toLowerCase()].slice(-secretCode.length);
-                if (JSON.stringify(updated) === JSON.stringify(secretCode)) {
-                    setPhase("spinning");
-                }
-                return updated;
-            });
-        };
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [phase]);
+    useSecretCode(SECRET_CODE, phase === "idle", () => setPhase("spinning"));
 
     // Escape to dismiss
     useEffect(() => {
@@ -112,10 +83,8 @@ export function ColorIsBlue() {
         const handleKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 setPhase("idle");
-                setSequence([]);
                 setShowText(false);
                 setSikeText(false);
-                setRotation(0);
             }
         };
         window.addEventListener("keydown", handleKey);
@@ -131,14 +100,7 @@ export function ColorIsBlue() {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        const sliceAngle = (2 * Math.PI) / WHEEL_COLORS.length;
-        // We want the pointer (top = -π/2 in canvas coords) to point at orange (index 2)
-        // Center of slice 2 is at angle: 2*sliceAngle + sliceAngle/2
-        // After rotation: sliceCenter + rot = -π/2 → rot = -π/2 - sliceCenter + fullSpins
-        const targetSliceCenter = 2 * sliceAngle + sliceAngle / 2;
-        const fullSpins = 6 * 2 * Math.PI; // 6 full spins
-        const targetRotation = fullSpins - targetSliceCenter - Math.PI / 2;
-        // Spin goes from 0 to ~40 radians
+        const targetRotation = computeWheelTargetRotation(WHEEL_COLORS.length, ORANGE_SLICE_INDEX, 6);
 
         const duration = 4000; // 4 seconds
         const startTime = performance.now();
@@ -152,7 +114,6 @@ export function ColorIsBlue() {
             const eased = 1 - Math.pow(1 - t, 3);
             const currentRot = eased * targetRotation;
 
-            setRotation(currentRot);
             drawWheel(ctx, canvas.width, currentRot);
 
             if (t < 1) {
@@ -217,7 +178,7 @@ export function ColorIsBlue() {
             const elapsed = now - startTime;
             const t = Math.min(elapsed / duration, 1);
             const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-            const blendedColors = WHEEL_COLORS.map((c, i) => lerpColor(c, ALL_BLUE[i], eased));
+            const blendedColors = WHEEL_COLORS.map((c, i) => lerpHexColor(c, ALL_BLUE[i], eased));
             drawWheel(ctx, canvas.width, finalRotationRef.current, blendedColors);
 
             if (t < 1) {
@@ -245,8 +206,6 @@ export function ColorIsBlue() {
             v.play().catch(() => { });
             v.onended = () => {
                 setPhase("idle");
-                setSequence([]);
-                setRotation(0);
             };
         }
     }, [phase]);

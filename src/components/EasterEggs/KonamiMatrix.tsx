@@ -1,9 +1,11 @@
 "use client"
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSecretCode } from "./useSecretCode";
 
 const DESTINATION_URL = "https://rankr.me/community/68";
+const SECRET_CODE = ["l", "v", "l", "u", "p"] as const;
 
 // Full-screen canvas-based Matrix rain
 const FullScreenMatrixRain = () => {
@@ -91,38 +93,17 @@ const FullScreenMatrixRain = () => {
 
 export function KonamiMatrix() {
     const [active, setActive] = useState(false);
-    const [sequence, setSequence] = useState<string[]>([]);
-    const [preloaded, setPreloaded] = useState(false);
-
-    // New code: "lvlup" (l, v, l, u, p)
-    const secretCode = ["l", "v", "l", "u", "p"];
 
     // Preload the destination page when component mounts
     useEffect(() => {
         const iframe = document.createElement('iframe');
         iframe.src = DESTINATION_URL;
         iframe.style.cssText = 'display:none;width:0;height:0;border:none;position:absolute;left:-9999px';
-        iframe.onload = () => setPreloaded(true);
         document.body.appendChild(iframe);
         return () => { iframe.parentNode?.removeChild(iframe); };
     }, []);
 
-    // Listen for the secret code
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (active) return;
-            if (!e.key) return;
-            setSequence(prev => {
-                const updated = [...prev, e.key.toLowerCase()].slice(-secretCode.length);
-                if (JSON.stringify(updated) === JSON.stringify(secretCode)) {
-                    setActive(true);
-                }
-                return updated;
-            });
-        };
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [active]);
+    useSecretCode(SECRET_CODE, !active, () => setActive(true));
 
     // Handle Enter to navigate and Escape to dismiss
     useEffect(() => {
@@ -132,7 +113,6 @@ export function KonamiMatrix() {
                 window.location.href = DESTINATION_URL;
             } else if (e.key === 'Escape') {
                 setActive(false);
-                setSequence([]);
             }
         };
         window.addEventListener("keydown", handleKeyDown);

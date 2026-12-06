@@ -103,7 +103,3 @@ export const getYears = () =>
 // Get POAP drop URL
 export const getPoapDropUrl = (eventId: number) =>
     `https://poap.gallery/event/${eventId}`;
-
-// Get POAP image URL - uses the drops.poap.xyz CDN
-export const getPoapImageUrl = (eventId: number) =>
-    `https://assets.poap.xyz/${eventId}.png`;

@@ -2,6 +2,15 @@
 
 import { useEffect, useState, useRef } from "react"
 
+function useFrameLoop(frameCount: number, intervalMs: number): number {
+    const [frame, setFrame] = useState(0)
+    useEffect(() => {
+        const interval = setInterval(() => setFrame((f) => (f + 1) % frameCount), intervalMs)
+        return () => clearInterval(interval)
+    }, [frameCount, intervalMs])
+    return frame
+}
+
 // ============================================
 // 1. ROTATING 3D ASCII CUBE (Interactive)
 // ============================================
@@ -329,50 +338,11 @@ export const AsciiNetwork = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================  
-// 6. SIMPLE WAVE ANIMATION
 // ============================================
-export const AsciiWave = ({ width = 40, className = "" }: { width?: number; className?: string }) => {
-    const [offset, setOffset] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setOffset(o => (o + 1) % 20)
-        }, 100)
-        return () => clearInterval(interval)
-    }, [])
-
-    const chars = ' ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁'
-
-    const renderWave = () => {
-        let result = ''
-        for (let i = 0; i < width; i++) {
-            const phase = (i + offset) * 0.5
-            const idx = Math.floor((Math.sin(phase) + 1) * (chars.length - 1) / 2)
-            result += chars[idx]
-        }
-        return result
-    }
-
-    return (
-        <pre className={`font-mono text-lg text-dark-1/20 select-none ${className}`}>
-            {renderWave()}
-        </pre>
-    )
-}
-
-// ============================================  
-// 7. COMING SOON ASCII ART
+// 6. COMING SOON ASCII ART
 // ============================================
 export const AsciiComingSoon = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 4)
-        }, 500)
-        return () => clearInterval(interval)
-    }, [])
+    const frame = useFrameLoop(4, 500)
 
     const dots = '.'.repeat(frame + 1)
 
@@ -393,124 +363,11 @@ export const AsciiComingSoon = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================  
-// 8. ASCII TROPHY ANIMATION (for Buildathons)
 // ============================================
-export const AsciiTrophy = ({ className = "" }: { className?: string }) => {
-    const [sparkle, setSparkle] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setSparkle(s => (s + 1) % 4)
-        }, 400)
-        return () => clearInterval(interval)
-    }, [])
-
-    const sparkles = ['✦', '✧', '✦', '✧']
-    const s = sparkles[sparkle]
-
-    const trophy = `
-          ${s}   ${s}
-       ╔═══════╗
-       ║ ░░░░░ ║
-       ║ ░ ${s} ░ ║
-       ║ ░░░░░ ║
-       ╚╦═════╦╝
-        ║     ║
-       ╔╩═════╩╗
-       ║  #1  ║
-       ╚═══════╝
-    `.trim()
-
-    return (
-        <pre className={`font-mono text-xs text-dark-1/25 select-none whitespace-pre leading-tight ${className}`}>
-            {trophy}
-        </pre>
-    )
-}
-
-// ============================================  
-// 9. ASCII BOOK/LEARNING ANIMATION
-// ============================================
-export const AsciiBook = ({ className = "" }: { className?: string }) => {
-    const [page, setPage] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setPage(p => (p + 1) % 5)
-        }, 600)
-        return () => clearInterval(interval)
-    }, [])
-
-    const pages = ['│', '╱', '─', '╲', '│']
-    const p = pages[page]
-
-    const book = `
-       ╭───────────╮
-      ╱           ╱│
-     ╱  Web3    ╱ │
-    ╱     101  ╱  │
-   ├─────────┤   ${p}
-   │ ════════│  ╱
-   │ ═══ ════│ ╱
-   │ ════════│╱
-   ╰─────────╯
-    `.trim()
-
-    return (
-        <pre className={`font-mono text-xs text-dark-1/25 select-none whitespace-pre leading-tight ${className}`}>
-            {book}
-        </pre>
-    )
-}
-
-// ============================================  
-// 10. ASCII NFT GEM ANIMATION
-// ============================================
-export const AsciiGem = ({ className = "" }: { className?: string }) => {
-    const [glow, setGlow] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setGlow(g => (g + 1) % 6)
-        }, 300)
-        return () => clearInterval(interval)
-    }, [])
-
-    const shades = ['░', '▒', '▓', '█', '▓', '▒']
-    const g = shades[glow]
-
-    const gem = `
-        ╱╲
-       ╱${g}${g}╲
-      ╱${g}${g}${g}${g}╲
-     ╱────────╲
-     ╲${g}${g}${g}${g}${g}${g}${g}${g}╱
-      ╲${g}${g}${g}${g}${g}${g}╱
-       ╲${g}${g}${g}${g}╱
-        ╲${g}${g}╱
-         ╲╱
-    `.trim()
-
-    return (
-        <pre className={`font-mono text-xs text-dark-1/25 select-none whitespace-pre leading-tight ${className}`}>
-            {gem}
-        </pre>
-    )
-}
-
-// ============================================  
-// 11. ASCII ROCKET ANIMATION (Premium)
+// 7. ASCII ROCKET ANIMATION (Premium)
 // ============================================
 export const AsciiRocket = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0)
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 6)
-        }, 100) // Faster, smoother animation
-        return () => clearInterval(interval)
-    }, [])
+    const frame = useFrameLoop(6, 100)
 
     // Refined flame patterns with gradient effect
     const flames = [
@@ -832,48 +689,8 @@ export const AsciiCollegeXYZ = ({ className = "" }: { className?: string }) => {
 // ============================================
 // 16. ASCII PRICE TAG (Merch) - Clean & Minimal
 // ============================================
-export const AsciiPriceTag = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 4);
-        }, 600);
-        return () => clearInterval(interval);
-    }, []);
-
-    const shine = ['·', '∙', '•', '∙'];
-    const s = shine[frame];
-
-    const tag = `
-    ╭──────────╮
-    │ ${s} NEW ${s} │╮
-    │──────────││
-    │  $$$$$   ││
-    │  MERCH   ││
-    │──────────│╯
-    ╰──────────╯
-    `.trim();
-
-    return (
-        <pre className={`font-mono text-[11px] text-dark-1/20 select-none whitespace-pre leading-tight ${className}`}>
-            {tag}
-        </pre>
-    );
-};
-
-// ============================================
-// 17. ASCII SHOPPING CART (Merch) - Smooth Flow
-// ============================================
 export const AsciiShoppingBag = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 8);
-        }, 250);
-        return () => clearInterval(interval);
-    }, []);
+    const frame = useFrameLoop(8, 250);
 
     // Floating item animation
     const pos = Math.sin(frame * 0.8) > 0;
@@ -895,21 +712,9 @@ export const AsciiShoppingBag = ({ className = "" }: { className?: string }) => 
     );
 };
 
-// ============================================
-// 18. ASCII BADGE (Events) - Elegant Circle
-// ============================================
 export const AsciiPOAPBadge = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
+    const frame = useFrameLoop(12, 150);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 12);
-        }, 150);
-        return () => clearInterval(interval);
-    }, []);
-
-    // Rotating glow effect
-    const glowChars = ['◠', '◡', '◠', '◡'];
     const fillChars = ['░', '▒', '▓', '█', '▓', '▒'];
     const fill = fillChars[frame % fillChars.length];
 
@@ -929,20 +734,9 @@ export const AsciiPOAPBadge = ({ className = "" }: { className?: string }) => {
     );
 };
 
-// ============================================
-// 19. ASCII SPARKLE BURST (Events) - Radial Pulse
-// ============================================
 export const AsciiCommunity = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
+    const frame = useFrameLoop(8, 200);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 8);
-        }, 200);
-        return () => clearInterval(interval);
-    }, []);
-
-    // Pulsing nodes
     const nodes = ['○', '◎', '◉', '●', '◉', '◎', '○', '○'];
     const n = nodes[frame];
 
@@ -961,18 +755,8 @@ export const AsciiCommunity = ({ className = "" }: { className?: string }) => {
     );
 };
 
-// ============================================
-// 20. ASCII SHIRT TAG (Merch) - Clean Label
-// ============================================
 export const AsciiTshirt = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 6);
-        }, 400);
-        return () => clearInterval(interval);
-    }, []);
+    const frame = useFrameLoop(6, 400);
 
     const star = frame % 2 === 0 ? '✦' : '✧';
 
@@ -994,20 +778,9 @@ export const AsciiTshirt = ({ className = "" }: { className?: string }) => {
     );
 };
 
-// ============================================
-// 21. ASCII HANGER (Merch) - Simple Swing
-// ============================================
 export const AsciiHanger = ({ className = "" }: { className?: string }) => {
-    const [frame, setFrame] = useState(0);
+    const frame = useFrameLoop(4, 500);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setFrame(f => (f + 1) % 4);
-        }, 500);
-        return () => clearInterval(interval);
-    }, []);
-
-    // Gentle swing
     const swings = [' ', '', '', ' '];
     const s = swings[frame];
 

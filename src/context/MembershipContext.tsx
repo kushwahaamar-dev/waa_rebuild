@@ -32,54 +32,64 @@ export function MembershipProvider({ children }: { children: ReactNode }) {
         setMounted(true);
     }, []);
 
-    // Check NFT ownership and redemption status via API routes
+    // Check NFT ownership and redemption status via API routes with cancellation
     useEffect(() => {
-        async function checkMembershipAndRedemption() {
-            if (!address || !mounted) {
-                setIsMember(false);
-                setHasRedeemed(false);
-                return;
-            }
+        if (!address || !mounted) {
+            setIsMember(false);
+            setHasRedeemed(false);
+            setIsChecking(false);
+            return;
+        }
 
+        const controller = new AbortController();
+        const encoded = encodeURIComponent(address);
+
+        async function checkMembershipAndRedemption() {
             setIsChecking(true);
             try {
-                // Check membership and redemption in parallel
                 const [membershipRes, redemptionRes] = await Promise.all([
-                    fetch(`/api/membership?address=${address}`),
-                    fetch(`/api/redemption?address=${address}`),
+                    fetch(`/api/membership?address=${encoded}`, { signal: controller.signal }),
+                    fetch(`/api/redemption?address=${encoded}`, { signal: controller.signal }),
                 ]);
 
-                const membershipData = await membershipRes.json();
-                const redemptionData = await redemptionRes.json();
+                const [membershipData, redemptionData] = await Promise.all([
+                    membershipRes.json(),
+                    redemptionRes.json(),
+                ]);
 
-                setIsMember(membershipData.isMember === true);
-                setHasRedeemed(redemptionData.hasRedeemed === true);
-
+                if (!controller.signal.aborted) {
+                    setIsMember(membershipData.isMember === true);
+                    setHasRedeemed(redemptionData.hasRedeemed === true);
+                }
             } catch (error) {
-                console.error('Error checking membership:', error);
-                setIsMember(false);
-                setHasRedeemed(false);
+                if (!controller.signal.aborted) {
+                    console.error("Error checking membership:", error);
+                    setIsMember(false);
+                    setHasRedeemed(false);
+                }
             } finally {
-                setIsChecking(false);
+                if (!controller.signal.aborted) {
+                    setIsChecking(false);
+                }
             }
         }
 
         checkMembershipAndRedemption();
+        return () => controller.abort();
     }, [address, mounted]);
 
-    // Mark package as redeemed
     const markAsRedeemed = useCallback(async () => {
         if (!address) return;
 
         try {
-            await fetch('/api/redemption', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+            await fetch("/api/redemption", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ address }),
             });
             setHasRedeemed(true);
         } catch (error) {
-            console.error('Error marking as redeemed:', error);
+            console.error("Error marking as redeemed:", error);
         }
     }, [address]);
 
@@ -102,4 +112,3 @@ export function MembershipProvider({ children }: { children: ReactNode }) {
 export function useMembership() {
     return useContext(MembershipContext);
 }
-

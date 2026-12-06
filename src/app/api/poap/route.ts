@@ -1,61 +1,68 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from "next/server";
+import { BoundedTtlCache } from "@/lib/membership";
+import { extractPoapImageUrl, parsePoapEventId } from "@/lib/poap";
 
-// Cache for POAP image URLs to avoid repeated fetches
-const imageCache = new Map<number, string>();
+// Bounded 1-hour cache for POAP image URLs to avoid repeated gallery scrapes
+const imageCache = new BoundedTtlCache<number, string>(256, 3_600_000);
+const inFlightFetches = new Map<number, Promise<string | null>>();
 
-export async function GET(request: NextRequest) {
-    const searchParams = request.nextUrl.searchParams;
-    const eventId = searchParams.get('eventId');
+async function fetchPoapImage(id: number): Promise<string | null> {
+    const response = await fetch(`https://poap.gallery/event/${id}`, {
+        headers: {
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+            Accept: "text/html,application/xhtml+xml",
+        },
+    });
 
-    if (!eventId) {
-        return NextResponse.json({ error: 'eventId is required' }, { status: 400 });
+    if (!response.ok) {
+        throw new Error(`Failed to fetch POAP page: ${response.status}`);
     }
 
-    const id = parseInt(eventId, 10);
+    const html = await response.text();
+    return extractPoapImageUrl(html);
+}
 
-    // Check cache first
-    if (imageCache.has(id)) {
-        return NextResponse.json({ imageUrl: imageCache.get(id) });
+export async function GET(request: NextRequest) {
+    const rawEventId = request.nextUrl.searchParams.get("eventId");
+
+    if (!rawEventId) {
+        return NextResponse.json({ error: "eventId is required" }, { status: 400 });
+    }
+
+    const id = parsePoapEventId(rawEventId);
+    if (id === null) {
+        return NextResponse.json({ error: "Invalid eventId" }, { status: 400 });
+    }
+
+    const cached = imageCache.get(id);
+    if (cached) {
+        return NextResponse.json({ imageUrl: cached });
     }
 
     try {
-        // Fetch the POAP Gallery page to extract the actual image URL
-        const galleryUrl = `https://poap.gallery/event/${id}`;
-        const response = await fetch(galleryUrl, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
-                'Accept': 'text/html,application/xhtml+xml',
-            },
-        });
-
-        if (!response.ok) {
-            throw new Error(`Failed to fetch POAP page: ${response.status}`);
+        let pending = inFlightFetches.get(id);
+        if (!pending) {
+            pending = fetchPoapImage(id)
+                .then((imageUrl) => {
+                    if (imageUrl) {
+                        imageCache.set(id, imageUrl);
+                    }
+                    return imageUrl;
+                })
+                .finally(() => {
+                    inFlightFetches.delete(id);
+                });
+            inFlightFetches.set(id, pending);
         }
 
-        const html = await response.text();
-
-        // Extract the assets.poap.xyz URL from the HTML
-        // The images are typically in srcset or src attributes with UUID filenames
-        const assetMatches = html.match(/https:\/\/assets\.poap\.xyz\/[a-f0-9-]+\.(gif|png|webp)/gi);
-
-        if (assetMatches && assetMatches.length > 0) {
-            // Get the first match (usually the main image)
-            const imageUrl = assetMatches[0];
-            imageCache.set(id, imageUrl);
-            return NextResponse.json({ imageUrl });
+        const imageUrl = await pending;
+        if (!imageUrl) {
+            return NextResponse.json({ error: "Image not found" }, { status: 404 });
         }
 
-        // Fallback: try to find any image URL pattern
-        const fallbackMatch = html.match(/https:\/\/assets\.poap\.xyz\/[^"'\s<>]+\.(gif|png|webp)/i);
-        if (fallbackMatch) {
-            const imageUrl = fallbackMatch[0].replace(/\\"/g, '');
-            imageCache.set(id, imageUrl);
-            return NextResponse.json({ imageUrl });
-        }
-
-        return NextResponse.json({ error: 'Image not found' }, { status: 404 });
+        return NextResponse.json({ imageUrl });
     } catch (error) {
-        console.error('Error fetching POAP image:', error);
-        return NextResponse.json({ error: 'Failed to fetch image' }, { status: 500 });
+        console.error("Error fetching POAP image:", error);
+        return NextResponse.json({ error: "Failed to fetch image" }, { status: 500 });
     }
 }

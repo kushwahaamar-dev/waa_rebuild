@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { Product } from '@/data/products';
+import type { Product } from '@/data/products';
 
 export interface CartItem {
     product: Product;
@@ -8,11 +8,56 @@ export interface CartItem {
     size?: string;
 }
 
+export function addItemToCart(items: readonly CartItem[], product: Product, size?: string): CartItem[] {
+    const existingIndex = items.findIndex(
+        (item) => item.product.id === product.id && item.size === size
+    );
+    if (existingIndex > -1) {
+        return items.map((item, idx) =>
+            idx === existingIndex ? { ...item, quantity: item.quantity + 1 } : item
+        );
+    }
+    return [...items, { product, quantity: 1, size }];
+}
+
+export function removeItemFromCart(items: readonly CartItem[], productId: string, size?: string): CartItem[] {
+    return items.filter(
+        (item) => !(item.product.id === productId && item.size === size)
+    );
+}
+
+export function updateCartItemQuantity(
+    items: readonly CartItem[],
+    productId: string,
+    quantity: number,
+    size?: string
+): CartItem[] {
+    if (!Number.isFinite(quantity)) {
+        return removeItemFromCart(items, productId, size);
+    }
+    const normalizedQty = Math.floor(quantity);
+    if (normalizedQty <= 0) {
+        return removeItemFromCart(items, productId, size);
+    }
+    return items.map((item) =>
+        item.product.id === productId && item.size === size
+            ? { ...item, quantity: normalizedQty }
+            : item
+    );
+}
+
+export function calculateTotalItems(items: readonly CartItem[]): number {
+    return items.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function calculateTotalPrice(items: readonly CartItem[]): number {
+    return items.reduce((total, item) => total + item.product.price * item.quantity, 0);
+}
+
 interface CartStore {
     items: CartItem[];
     isOpen: boolean;
 
-    // Actions
     addItem: (product: Product, size?: string) => void;
     removeItem: (productId: string, size?: string) => void;
     updateQuantity: (productId: string, quantity: number, size?: string) => void;
@@ -21,7 +66,6 @@ interface CartStore {
     closeCart: () => void;
     toggleCart: () => void;
 
-    // Computed
     getTotalItems: () => number;
     getTotalPrice: () => number;
 }
@@ -33,50 +77,22 @@ export const useCartStore = create<CartStore>()(
             isOpen: false,
 
             addItem: (product: Product, size?: string) => {
-                set((state) => {
-                    const existingIndex = state.items.findIndex(
-                        item => item.product.id === product.id && item.size === size
-                    );
-
-                    if (existingIndex > -1) {
-                        const newItems = [...state.items];
-                        newItems[existingIndex].quantity += 1;
-                        return { items: newItems, isOpen: true };
-                    }
-
-                    return {
-                        items: [...state.items, { product, quantity: 1, size }],
-                        isOpen: true,
-                    };
-                });
+                set((state) => ({
+                    items: addItemToCart(state.items, product, size),
+                    isOpen: true,
+                }));
             },
 
             removeItem: (productId: string, size?: string) => {
                 set((state) => ({
-                    items: state.items.filter(
-                        item => !(item.product.id === productId && item.size === size)
-                    ),
+                    items: removeItemFromCart(state.items, productId, size),
                 }));
             },
 
             updateQuantity: (productId: string, quantity: number, size?: string) => {
-                set((state) => {
-                    if (quantity <= 0) {
-                        return {
-                            items: state.items.filter(
-                                item => !(item.product.id === productId && item.size === size)
-                            ),
-                        };
-                    }
-
-                    return {
-                        items: state.items.map(item =>
-                            item.product.id === productId && item.size === size
-                                ? { ...item, quantity }
-                                : item
-                        ),
-                    };
-                });
+                set((state) => ({
+                    items: updateCartItemQuantity(state.items, productId, quantity, size),
+                }));
             },
 
             clearCart: () => set({ items: [] }),
@@ -85,20 +101,12 @@ export const useCartStore = create<CartStore>()(
             closeCart: () => set({ isOpen: false }),
             toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
 
-            getTotalItems: () => {
-                return get().items.reduce((total, item) => total + item.quantity, 0);
-            },
-
-            getTotalPrice: () => {
-                return get().items.reduce(
-                    (total, item) => total + item.product.price * item.quantity,
-                    0
-                );
-            },
+            getTotalItems: () => calculateTotalItems(get().items),
+            getTotalPrice: () => calculateTotalPrice(get().items),
         }),
         {
             name: 'waa-cart',
-            partialize: (state) => ({ items: state.items }), // Only persist items, not isOpen
+            partialize: (state) => ({ items: state.items }),
         }
     )
 );

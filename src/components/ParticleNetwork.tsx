@@ -2,6 +2,15 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
+import { findParticleConnections } from "@/lib/particleGrid"
+
+interface Particle {
+    x: number
+    y: number
+    vx: number
+    vy: number
+    size: number
+}
 
 export const ParticleNetwork = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -27,71 +36,46 @@ export const ParticleNetwork = () => {
         canvas.width = width
         canvas.height = height
 
-        const particles: Particle[] = []
-        const particleCount = Math.min(width * 0.05, 100)
+        const particleCount = Math.min(Math.floor(width * 0.05), 100)
         const connectionDistance = 150
+        const invConnectionDistance = 1 / connectionDistance
 
-        class Particle {
-            x: number
-            y: number
-            vx: number
-            vy: number
-            size: number
+        const particles: Particle[] = Array.from({ length: particleCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            size: Math.random() * 2,
+        }))
 
-            constructor() {
-                this.x = Math.random() * width
-                this.y = Math.random() * height
-                this.vx = (Math.random() - 0.5) * 0.5
-                this.vy = (Math.random() - 0.5) * 0.5
-                this.size = Math.random() * 2
-            }
-
-            update() {
-                this.x += this.vx
-                this.y += this.vy
-
-                if (this.x < 0 || this.x > width) this.vx *= -1
-                if (this.y < 0 || this.y > height) this.vy *= -1
-            }
-
-            draw() {
-                if (!ctx) return
-                ctx.fillStyle = "rgba(0, 0, 0, 0.1)" // Dark dots
-                ctx.beginPath()
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
-                ctx.fill()
-            }
-        }
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle())
+        const drawConnection = (i: number, j: number, distance: number) => {
+            const p1 = particles[i]
+            const p2 = particles[j]
+            ctx.beginPath()
+            ctx.strokeStyle = `rgba(0, 0, 0, ${0.05 * (1 - distance * invConnectionDistance)})`
+            ctx.moveTo(p1.x, p1.y)
+            ctx.lineTo(p2.x, p2.y)
+            ctx.stroke()
         }
 
         const animate = () => {
             ctx.clearRect(0, 0, width, height)
+            ctx.fillStyle = "rgba(0, 0, 0, 0.1)"
+            ctx.lineWidth = 1
 
-            particles.forEach((p, index) => {
-                p.update()
-                p.draw()
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i]
+                p.x += p.vx
+                p.y += p.vy
+                if (p.x < 0 || p.x > width) p.vx *= -1
+                if (p.y < 0 || p.y > height) p.vy *= -1
 
-                // Draw connections
-                for (let j = index; j < particles.length; j++) {
-                    const p2 = particles[j]
-                    const dx = p.x - p2.x
-                    const dy = p.y - p2.y
-                    const distance = Math.sqrt(dx * dx + dy * dy)
+                ctx.beginPath()
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+                ctx.fill()
+            }
 
-                    if (distance < connectionDistance) {
-                        ctx.beginPath()
-                        ctx.strokeStyle = `rgba(0, 0, 0, ${0.05 * (1 - distance / connectionDistance)})` // Very subtle lines
-                        ctx.lineWidth = 1
-                        ctx.moveTo(p.x, p.y)
-                        ctx.lineTo(p2.x, p2.y)
-                        ctx.stroke()
-                    }
-                }
-            })
-
+            findParticleConnections(particles, connectionDistance, drawConnection)
             animationFrameId = requestAnimationFrame(animate)
         }
 

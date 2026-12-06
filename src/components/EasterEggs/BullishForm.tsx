@@ -3,6 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Github, Globe, User, Mail, Code2, FileText, Layers, CheckCircle } from "lucide-react";
+import { useSecretCode } from "./useSecretCode";
+
+const SECRET_CODE = ["b", "u", "l", "l", "i", "s", "h"] as const;
 
 type Phase = "idle" | "form" | "submitted";
 
@@ -30,34 +33,12 @@ const emptyForm: ProjectForm = {
 
 export function BullishForm() {
     const [phase, setPhase] = useState<Phase>("idle");
-    const [sequence, setSequence] = useState<string[]>([]);
     const [form, setForm] = useState<ProjectForm>(emptyForm);
 
-    const secretCode = ["b", "u", "l", "l", "i", "s", "h"];
-
-    // Listen for secret code
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (phase !== "idle") return;
-            // Ignore if user is typing in an input/textarea
-            const tag = (e.target as HTMLElement)?.tagName;
-            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-            setSequence(prev => {
-                const updated = [...prev, e.key.toLowerCase()].slice(-secretCode.length);
-                if (JSON.stringify(updated) === JSON.stringify(secretCode)) {
-                    setPhase("form");
-                }
-                return updated;
-            });
-        };
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [phase]);
+    useSecretCode(SECRET_CODE, phase === "idle", () => setPhase("form"), true);
 
     const close = useCallback(() => {
         setPhase("idle");
-        setSequence([]);
         setForm(emptyForm);
     }, []);
 
