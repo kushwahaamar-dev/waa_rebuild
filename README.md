@@ -344,6 +344,17 @@ Vercel Analytics and Speed Insights are pre-configured in the root layout. To ac
 
 ---
 
+## Running the checks
+
+```bash
+npm install
+npm test
+pip install z3-solver
+python verify/invariants.py
+```
+
+`verify/invariants.py` uses the Z3 solver to check the core logic.
+
 ## License
 
 All rights reserved. WAA -- Web3 Acceleration Association, Texas Tech University.
