@@ -11,9 +11,6 @@ function useFrameLoop(frameCount: number, intervalMs: number): number {
     return frame
 }
 
-// ============================================
-// 1. ROTATING 3D ASCII CUBE (Interactive)
-// ============================================
 export const AsciiCube = ({ size = 200, className = "" }: { size?: number; className?: string }) => {
     // Rotation angles
     const [rot, setRot] = useState({ x: 0, y: 0 })
@@ -142,9 +139,6 @@ export const AsciiCube = ({ size = 200, className = "" }: { size?: number; class
     )
 }
 
-// ============================================
-// 2. MATRIX RAIN (Crypto/Digital)
-// ============================================
 export const MatrixRain = ({
     width = 60,
     height = 20,
@@ -172,9 +166,7 @@ export const MatrixRain = ({
                     const row = (pos - i + height) % height
                     if (row >= 0 && row < height) {
                         const opacity = 1 - (i / 8)
-                        const char = i === 0
-                            ? chars[Math.floor(Math.random() * chars.length)]
-                            : chars[Math.floor(Math.random() * chars.length)]
+                        const char = chars[Math.floor(Math.random() * chars.length)]
                         newGrid[row][col] = opacity > 0.3 ? char : ' '
                     }
                 }
@@ -198,9 +190,6 @@ export const MatrixRain = ({
     )
 }
 
-// ============================================
-// 3. TERMINAL TYPING EFFECT
-// ============================================
 export const TerminalTyping = ({
     lines = ["Initializing blockchain...", "Connecting to network...", "Ready."],
     className = ""
@@ -258,9 +247,6 @@ export const TerminalTyping = ({
     )
 }
 
-// ============================================
-// 4. ASCII BLOCKCHAIN CHAIN
-// ============================================
 export const AsciiChain = ({ blocks = 5, className = "" }: { blocks?: number; className?: string }) => {
     const [highlight, setHighlight] = useState(0)
 
@@ -300,9 +286,6 @@ export const AsciiChain = ({ blocks = 5, className = "" }: { blocks?: number; cl
     )
 }
 
-// ============================================
-// 5. ASCII NETWORK MESH
-// ============================================
 export const AsciiNetwork = ({ className = "" }: { className?: string }) => {
     const [frame, setFrame] = useState(0)
 
@@ -314,7 +297,6 @@ export const AsciiNetwork = ({ className = "" }: { className?: string }) => {
     }, [])
 
     const nodes = ['◉', '◎', '○', '●']
-    const connections = ['─', '│', '\\', '/', '╲', '╱']
 
     const getNode = (x: number, y: number) => {
         const idx = (x + y + frame) % nodes.length
@@ -338,9 +320,6 @@ export const AsciiNetwork = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================
-// 6. COMING SOON ASCII ART
-// ============================================
 export const AsciiComingSoon = ({ className = "" }: { className?: string }) => {
     const frame = useFrameLoop(4, 500)
 
@@ -363,9 +342,6 @@ export const AsciiComingSoon = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================
-// 7. ASCII ROCKET ANIMATION (Premium)
-// ============================================
 export const AsciiRocket = ({ className = "" }: { className?: string }) => {
     const frame = useFrameLoop(6, 100)
 
@@ -399,9 +375,6 @@ export const AsciiRocket = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================
-// 12. HIGH-FIDELITY ISOMETRIC CITY (Buildathon)
-// ============================================
 export const AsciiIsometricBuild = ({ className = "" }: { className?: string }) => {
     const [frame, setFrame] = useState(0);
 
@@ -447,9 +420,6 @@ export const AsciiIsometricBuild = ({ className = "" }: { className?: string }) 
     )
 }
 
-// ============================================
-// 13. HIGH-FIDELITY ROTATING GLOBE (Premium)
-// ============================================
 export const AsciiGlobe = ({ className = "" }: { className?: string }) => {
     const [rot, setRot] = useState(0);
 
@@ -506,9 +476,6 @@ export const AsciiGlobe = ({ className = "" }: { className?: string }) => {
     )
 }
 
-// ============================================
-// 14. ROTATING FLUX CARD (Membership)
-// ============================================
 export const AsciiFluxCard = ({ className = "" }: { className?: string }) => {
     const [angle, setAngle] = useState(0);
 
@@ -570,9 +537,6 @@ export const AsciiFluxCard = ({ className = "" }: { className?: string }) => {
 }
 
 
-// ============================================
-// 15. COLLEGE.XYZ PATHWAY ANIMATION (Premium)
-// ============================================
 export const AsciiCollegeXYZ = ({ className = "" }: { className?: string }) => {
     const [frame, setFrame] = useState(0);
 
@@ -618,8 +582,6 @@ export const AsciiCollegeXYZ = ({ className = "" }: { className?: string }) => {
                 const y = Math.round((1 - t) * (1 - t) * centerY + 2 * (1 - t) * t * controlY + t * t * node.y);
 
                 if (x >= 0 && x < width && y >= 0 && y < height) {
-                    // Wave-based pulse animation
-                    const wavePos = (Math.sin((t - pulsePhase) * Math.PI * 4) + 1) / 2;
                     const dist = Math.abs(t - pulsePhase);
 
                     if (dist < 0.08 || (dist > 0.92 && pulsePhase < 0.08)) {
@@ -652,7 +614,6 @@ export const AsciiCollegeXYZ = ({ className = "" }: { className?: string }) => {
         output[centerY][centerX] = hubPulse ? '◉' : '◎';
 
         // Hub crosshairs
-        const crossChars = '─│┌┐└┘';
         if (centerY > 0) output[centerY - 1][centerX] = '│';
         if (centerY < height - 1) output[centerY + 1][centerX] = '│';
         if (centerX > 0) output[centerY][centerX - 1] = '─';
@@ -686,9 +647,6 @@ export const AsciiCollegeXYZ = ({ className = "" }: { className?: string }) => {
     );
 }
 
-// ============================================
-// 16. ASCII PRICE TAG (Merch) - Clean & Minimal
-// ============================================
 export const AsciiShoppingBag = ({ className = "" }: { className?: string }) => {
     const frame = useFrameLoop(8, 250);
 

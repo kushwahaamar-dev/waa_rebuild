@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useRef } from "react"
 
 type SocialLinks = {
     x?: string
@@ -64,7 +63,6 @@ const teamMembers: TeamMember[] = [
     },
 ]
 
-// Social Icons
 const SocialIcon = ({ type, className = "" }: { type: keyof SocialLinks, className?: string }) => {
     const icons: Record<keyof SocialLinks, React.ReactNode> = {
         x: <svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>,
@@ -76,7 +74,6 @@ const SocialIcon = ({ type, className = "" }: { type: keyof SocialLinks, classNa
     return icons[type] || null
 }
 
-// Single Avatar Component
 const Avatar = ({ member, size = 100 }: { member: TeamMember, size?: number }) => {
     const firstSocialLink = Object.values(member.socials).find(Boolean)
 
@@ -101,7 +98,6 @@ const Avatar = ({ member, size = 100 }: { member: TeamMember, size?: number }) =
                 </div>
             </Link>
 
-            {/* Tooltip on hover */}
             <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-20">
                 <div className="bg-dark-1 text-light-1 px-4 py-2 rounded-lg whitespace-nowrap text-center shadow-lg">
                     <p className="font-bold font-sans tracking-tight text-sm font-medium">{member.name}</p>
@@ -117,31 +113,6 @@ const Avatar = ({ member, size = 100 }: { member: TeamMember, size?: number }) =
                     </div>
                 </div>
                 <div className="w-3 h-3 bg-dark-1 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
-            </div>
-        </div>
-    )
-}
-
-// Rotating Row Component
-const RotatingRow = ({ members, direction = "left", speed = 30 }: { members: TeamMember[], direction?: "left" | "right", speed?: number }) => {
-    const rowRef = useRef<HTMLDivElement>(null)
-
-    // Duplicate members for seamless loop
-    const duplicatedMembers = [...members, ...members, ...members]
-
-    return (
-        <div className="overflow-hidden py-4">
-            <div
-                ref={rowRef}
-                className="flex gap-8 animate-scroll"
-                style={{
-                    animationDirection: direction === "right" ? "reverse" : "normal",
-                    animationDuration: `${speed}s`,
-                }}
-            >
-                {duplicatedMembers.map((member, i) => (
-                    <Avatar key={`${member.name}-${i}`} member={member} size={120} />
-                ))}
             </div>
         </div>
     )
