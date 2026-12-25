@@ -3,6 +3,23 @@ import { isValidEthAddress, normalizeEthAddress } from "@/lib/membership";
 
 const REDEMPTION_KEY_PREFIX = "waa:redemption:";
 
+// The read client makes one attempt and gives up after 1.5 s, instead of
+// waiting out the default retries (about 4.3 s of backoff) when the store is
+// unreachable. The signal is a function so every request gets a fresh timer.
+// POST keeps the default client: a timeout there could abort a write the
+// server already applied.
+const READ_TIMEOUT_MS = 1500;
+
+async function getReadClient() {
+    const { createClient } = await import("@vercel/kv");
+    return createClient({
+        url: process.env.KV_REST_API_URL,
+        token: process.env.KV_REST_API_TOKEN,
+        retry: { retries: 0 },
+        signal: () => AbortSignal.timeout(READ_TIMEOUT_MS),
+    });
+}
+
 // In-memory store for development (resets on restart)
 const devRedemptions = new Set<string>();
 
@@ -25,7 +42,7 @@ export async function GET(request: NextRequest) {
         let hasRedeemed = false;
 
         if (process.env.KV_REST_API_URL) {
-            const { kv } = await import("@vercel/kv");
+            const kv = await getReadClient();
             hasRedeemed = (await kv.exists(`${REDEMPTION_KEY_PREFIX}${address}`)) > 0;
         } else {
             hasRedeemed = devRedemptions.has(address);
