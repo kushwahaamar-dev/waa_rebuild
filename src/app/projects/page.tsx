@@ -114,7 +114,6 @@ export default function ProjectsPage() {
         <main className="min-h-screen bg-light-1 flex flex-col">
             <Navbar />
 
-            {/* Header */}
             <div className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                     <div className="lg:col-span-2 text-center lg:text-left">
@@ -129,7 +128,6 @@ export default function ProjectsPage() {
                 </div>
             </div>
 
-            {/* Projects Grid */}
             <div className="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-24">
                 <motion.div
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
@@ -145,7 +143,6 @@ export default function ProjectsPage() {
                                 project.featured ? "md:col-span-2 md:flex-row" : ""
                             }`}
                         >
-                            {/* Project Image */}
                             <div
                                 className={`${
                                     project.featured
@@ -168,7 +165,6 @@ export default function ProjectsPage() {
                                 />
                             </div>
 
-                            {/* Content */}
                             <div className={`p-6 flex flex-col flex-grow ${project.featured ? "md:w-1/2" : ""}`}>
                                 <div className="flex flex-wrap gap-2 mb-4">
                                     {project.tags.map((tag) => (

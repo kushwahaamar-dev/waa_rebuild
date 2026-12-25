@@ -15,7 +15,6 @@ function SuccessContent() {
     const searchParams = useSearchParams();
     const isDemo = searchParams.get('demo') === 'true';
 
-    // Clear cart on success
     useEffect(() => {
         clearCart();
     }, [clearCart]);
@@ -27,7 +26,6 @@ function SuccessContent() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
         >
-            {/* Decorative Background */}
             <div className="absolute inset-0 -z-10">
                 <motion.div
                     className={`absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl ${isDemo
@@ -42,7 +40,6 @@ function SuccessContent() {
                 />
             </div>
 
-            {/* Demo Mode Banner */}
             {isDemo && (
                 <motion.div
                     className="mb-8 p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl"
@@ -64,7 +61,6 @@ function SuccessContent() {
                 </motion.div>
             )}
 
-            {/* Success Icon */}
             <motion.div
                 className="relative w-28 h-28 mx-auto mb-10"
                 initial={{ scale: 0 }}
@@ -124,7 +120,6 @@ function SuccessContent() {
                 }
             </motion.p>
 
-            {/* Info Cards */}
             <motion.div
                 className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"
                 initial={{ opacity: 0, y: 20 }}
@@ -155,7 +150,6 @@ function SuccessContent() {
                 </div>
             </motion.div>
 
-            {/* Actions */}
             <motion.div
                 className="flex flex-col sm:flex-row gap-4 justify-center"
                 initial={{ opacity: 0, y: 20 }}

@@ -44,16 +44,13 @@ export default function MerchPage() {
         <main className="min-h-screen bg-light-1 flex flex-col overflow-x-hidden">
             <Navbar />
 
-            {/* Hero Section */}
             <motion.section
                 ref={heroRef}
                 className="relative min-h-[100vh] flex items-center justify-center overflow-hidden"
                 style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
             >
-                {/* Subtle Background Pattern */}
                 <div className="absolute inset-0 bg-gradient-to-b from-dark-1/5 via-transparent to-transparent" />
 
-                {/* Grid Pattern Overlay */}
                 <div
                     className="absolute inset-0 opacity-[0.03]"
                     style={{
@@ -62,7 +59,6 @@ export default function MerchPage() {
                     }}
                 />
 
-                {/* ASCII Decorations - Thematic to Merch */}
                 <div className="absolute bottom-32 left-8 hidden lg:block opacity-40">
                     <AsciiTshirt />
                 </div>
@@ -73,9 +69,7 @@ export default function MerchPage() {
                     <AsciiHanger />
                 </div>
 
-                {/* Content */}
                 <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
-                    {/* Pre-title */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -90,7 +84,6 @@ export default function MerchPage() {
                         </span>
                     </motion.div>
 
-                    {/* Main Title */}
                     <motion.h1
                         className="relative"
                         initial={{ opacity: 0 }}
@@ -115,7 +108,6 @@ export default function MerchPage() {
                         </motion.span>
                     </motion.h1>
 
-                    {/* Subtitle */}
                     <motion.p
                         className="mt-8 text-lg md:text-xl text-dark-1/50 font-sans max-w-2xl mx-auto leading-relaxed"
                         initial={{ opacity: 0, y: 20 }}
@@ -127,7 +119,6 @@ export default function MerchPage() {
                         Every piece tells a story. Every purchase fuels the movement.
                     </motion.p>
 
-                    {/* Wallet Connect & Member Banner */}
                     <motion.div
                         className="mt-10 flex flex-col items-center gap-3"
                         initial={{ opacity: 0, y: 20 }}
@@ -155,7 +146,6 @@ export default function MerchPage() {
 
 
 
-                    {/* Stats Row */}
                     <motion.div
                         className="flex items-center justify-center gap-8 md:gap-16 mt-12"
                         initial={{ opacity: 0, y: 20 }}
@@ -175,7 +165,6 @@ export default function MerchPage() {
                     </motion.div>
                 </div>
 
-                {/* Scroll Indicator */}
                 <motion.div
                     className="absolute bottom-12 left-1/2 -translate-x-1/2"
                     initial={{ opacity: 0, y: -20 }}
@@ -193,7 +182,6 @@ export default function MerchPage() {
                 </motion.div>
             </motion.section>
 
-            {/* Category Navigation - Sticky */}
             <section className="sticky top-16 z-40 bg-light-1/80 backdrop-blur-xl border-b border-dark-1/5">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
                     <div className="flex items-center justify-between">
@@ -224,7 +212,6 @@ export default function MerchPage() {
                             ))}
                         </div>
 
-                        {/* Product Count */}
                         <div className="hidden md:block text-sm font-mono text-dark-1/40">
                             {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}
                         </div>
@@ -232,10 +219,8 @@ export default function MerchPage() {
                 </div>
             </section>
 
-            {/* Products Grid */}
             <section className="flex-grow py-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-7xl mx-auto">
-                    {/* Welcome Package for Members */}
                     <WelcomePackageCard />
 
                     <motion.div
@@ -258,7 +243,6 @@ export default function MerchPage() {
                 </div>
             </section>
 
-            {/* How It Works Section */}
             <section className="py-24 bg-dark-1/5 border-y border-dark-1/10">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
@@ -315,7 +299,6 @@ export default function MerchPage() {
                 </div>
             </section>
 
-            {/* Closing Statement */}
             <section className="py-24 px-4">
                 <motion.div
                     className="max-w-4xl mx-auto text-center"

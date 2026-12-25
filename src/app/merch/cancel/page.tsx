@@ -19,7 +19,6 @@ export default function MerchCancelPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                 >
-                    {/* Decorative Background */}
                     <div className="absolute inset-0 -z-10">
                         <motion.div
                             className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-br from-red-500/10 to-orange-600/5 rounded-full blur-3xl"
@@ -31,7 +30,6 @@ export default function MerchCancelPage() {
                         />
                     </div>
 
-                    {/* Cancel Icon */}
                     <motion.div
                         className="relative w-28 h-28 mx-auto mb-10"
                         initial={{ scale: 0 }}
@@ -68,7 +66,6 @@ export default function MerchCancelPage() {
                         No worries — your cart is still saved. Ready to try again whenever you are.
                     </motion.p>
 
-                    {/* Actions */}
                     <motion.div
                         className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
                         initial={{ opacity: 0, y: 20 }}
@@ -89,7 +86,6 @@ export default function MerchCancelPage() {
                         </Link>
                     </motion.div>
 
-                    {/* Help Section */}
                     <motion.div
                         className="bg-white/[0.03] border border-dark-1/5 rounded-2xl p-6"
                         initial={{ opacity: 0, y: 20 }}

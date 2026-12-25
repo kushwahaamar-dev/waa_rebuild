@@ -16,7 +16,6 @@ export default function JoinPage() {
         <main className="min-h-screen bg-light-1 flex flex-col">
             <Navbar />
 
-            {/* Hero Section */}
             <div className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div className="text-center lg:text-left">
@@ -28,7 +27,6 @@ export default function JoinPage() {
                             Everyone is welcome to join, learn, and play a role in shaping the future of Web3 with us.
                         </p>
 
-                        {/* Terminal Typing Effect */}
                         <div className="bg-dark-1/5 rounded-xl p-6 border border-dark-1/10">
                             <TerminalTyping
                                 lines={[
@@ -60,12 +58,9 @@ export default function JoinPage() {
                 </div>
             </div>
 
-            {/* Tracks: New vs Existing */}
             <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-24">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* New to Web3 */}
                     <Card className="border-dark-1/10 bg-white shadow-sm hover:border-dark-1/20 transition-all overflow-hidden relative group">
-                        {/* Rocket positioned in corner */}
                         <div className="absolute top-4 right-4 opacity-20 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none">
                             <AsciiRocket />
                         </div>
@@ -90,7 +85,6 @@ export default function JoinPage() {
                         </CardContent>
                     </Card>
 
-                    {/* Web3 Native */}
                     <Card className="border-dark-1/10 bg-white shadow-sm hover:border-dark-1/20 transition-all overflow-hidden relative group">
                         <CardHeader>
                             <div className="w-12 h-12 bg-dark-1/5 rounded-full flex items-center justify-center mb-4 text-dark-1">
@@ -115,7 +109,6 @@ export default function JoinPage() {
                 </div>
             </section>
 
-            {/* Digital Membership Detail */}
             <section className="bg-white border-y border-dark-1/5 py-24 mb-24">
                 <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <div>
@@ -156,10 +149,8 @@ export default function JoinPage() {
                 </div>
             </section>
 
-            {/* Support Sections */}
             <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-24">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* Innovate */}
                     <div className="bg-white border border-dark-1/10 text-dark-1 rounded-3xl p-8 md:p-12">
                         <Lightbulb className="w-10 h-10 mb-6 text-dark-1" />
                         <h3 className="text-3xl font-serif mb-4">Innovate with WAA</h3>
@@ -173,7 +164,6 @@ export default function JoinPage() {
                         </Link>
                     </div>
 
-                    {/* Donate */}
                     <div className="bg-dark-1 text-light-1 rounded-3xl p-8 md:p-12">
                         <Heart className="w-10 h-10 mb-6 text-light-1" />
                         <h3 className="text-3xl font-serif mb-4">Donate to WAA</h3>
@@ -189,7 +179,6 @@ export default function JoinPage() {
                 </div>
             </section>
 
-            {/* FAQ */}
             <section className="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full mb-32">
                 <h2 className="text-4xl font-serif text-center mb-12">Frequently Asked Questions</h2>
                 <Accordion type="single" collapsible className="w-full">

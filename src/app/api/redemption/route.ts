@@ -23,7 +23,6 @@ async function getReadClient() {
 // In-memory store for development (resets on restart)
 const devRedemptions = new Set<string>();
 
-// Check if wallet has already redeemed
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const rawAddress = searchParams.get("address");

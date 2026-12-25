@@ -34,7 +34,6 @@ export function ProductCard({ product }: ProductCardProps) {
             whileHover={{ y: -8 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
         >
-            {/* Subtle Shadow on Hover */}
             <motion.div
                 className="absolute -inset-1 bg-dark-1/5 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 animate={{
@@ -42,9 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 }}
             />
 
-            {/* Card Container */}
             <div className="relative bg-white border border-dark-1/10 rounded-2xl overflow-hidden">
-                {/* Product Image */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-dark-1/[0.02] to-dark-1/[0.05]">
                     <motion.div
                         className="w-full h-full relative"
@@ -62,10 +59,8 @@ export function ProductCard({ product }: ProductCardProps) {
                         />
                     </motion.div>
 
-                    {/* Overlay Gradient */}
                     <div className="absolute inset-0 bg-gradient-to-t from-dark-1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                    {/* Quick Add Button - Appears on Hover */}
                     <motion.div
                         className="absolute bottom-4 left-4 right-4"
                         initial={{ opacity: 0, y: 20 }}
@@ -108,7 +103,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         </Button>
                     </motion.div>
 
-                    {/* Sold Out Badge */}
                     {!product.inStock && (
                         <div className="absolute inset-0 bg-dark-1/70 backdrop-blur-sm flex items-center justify-center">
                             <span className="px-6 py-2 bg-white/10 backdrop-blur-sm rounded-full text-light-1 font-mono text-sm uppercase tracking-widest border border-white/20">
@@ -117,7 +111,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         </div>
                     )}
 
-                    {/* Category Badge */}
                     <div className="absolute top-4 left-4">
                         <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-mono uppercase tracking-wider text-dark-1/60 border border-dark-1/5">
                             {product.category}
@@ -127,9 +120,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
                 </div>
 
-                {/* Product Info */}
                 <div className="p-5 space-y-4">
-                    {/* Title & Price Row */}
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex-grow min-w-0">
                             <h3 className="font-serif text-lg text-dark-1 leading-tight truncate">
@@ -146,7 +137,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         </div>
                     </div>
 
-                    {/* Size Selector */}
                     {product.sizes && (
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
@@ -184,7 +174,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         </div>
                     )}
 
-                    {/* Mobile Add Button */}
                     <div className="md:hidden pt-2">
                         <Button
                             onClick={handleAddToCart}

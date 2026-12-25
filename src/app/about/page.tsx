@@ -48,7 +48,6 @@ export default function AboutPage() {
             <Navbar />
 
             <div className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-                {/* Intro */}
                 <section className="mb-24 text-center max-w-4xl mx-auto">
                     <Badge variant="outline" className="mb-4 px-4 py-1 text-sm border-dark-1/20 text-dark-1/60 rounded-full font-sans">
                         About WAA
@@ -65,7 +64,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Mission */}
                 <section className="mb-32 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                     <div className="order-2 md:order-1">
                         <div className="aspect-square bg-dark-1/5 rounded-2xl flex items-center justify-center overflow-hidden relative border border-dark-1/10 shadow-sm">
@@ -86,7 +84,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Focus Areas */}
                 <section className="mb-32">
                     <div className="mb-12">
                         <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">Our Focus</p>
@@ -111,7 +108,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Timeline */}
                 <section className="mb-32">
                     <div className="mb-12">
                         <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">Our Journey</p>
@@ -120,7 +116,6 @@ export default function AboutPage() {
                         </h2>
                     </div>
                     <div className="relative">
-                        {/* Vertical line */}
                         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-dark-1/10 -translate-x-1/2" />
 
                         <div className="space-y-12">
@@ -131,10 +126,8 @@ export default function AboutPage() {
                                         i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                                     }`}
                                 >
-                                    {/* Dot */}
                                     <div className="absolute left-4 md:left-1/2 w-3 h-3 bg-dark-1 rounded-full -translate-x-1/2 z-10" />
 
-                                    {/* Content */}
                                     <div className={`ml-12 md:ml-0 md:w-1/2 ${i % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
                                         <span className="text-xs font-mono uppercase tracking-wider text-dark-1/40">{milestone.year}</span>
                                         <p className="text-lg font-sans text-dark-1 mt-1">{milestone.event}</p>
@@ -146,7 +139,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Info Grid */}
                 <section className="mb-24">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white border border-dark-1/10 rounded-2xl p-12 shadow-sm">
                         <div>
