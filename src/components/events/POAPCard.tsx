@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Users, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface POAPCardProps {
     event: POAPEvent;
@@ -14,33 +14,9 @@ interface POAPCardProps {
 
 export function POAPCard({ event, index }: POAPCardProps) {
     const [isHovered, setIsHovered] = useState(false);
-    const [imageUrl, setImageUrl] = useState<string | null>(event.image || null);
+    const imageUrl = event.image || null;
     const [imageLoaded, setImageLoaded] = useState(false);
     const [imageError, setImageError] = useState(false);
-
-    // Fetch POAP image URL from our API
-    useEffect(() => {
-        if (event.image) {
-            setImageUrl(event.image);
-            return;
-        }
-
-        const fetchImage = async () => {
-            try {
-                const response = await fetch(`/api/poap?eventId=${event.id}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.imageUrl) {
-                        setImageUrl(data.imageUrl);
-                    }
-                }
-            } catch (error) {
-                console.error('Failed to fetch POAP image:', error);
-            }
-        };
-
-        fetchImage();
-    }, [event.id, event.image]);
 
     return (
         <motion.div
