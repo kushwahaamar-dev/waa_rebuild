@@ -100,8 +100,8 @@ export default function MerchCancelPage() {
                                 <h3 className="font-serif text-dark-1 mb-1">Need Help?</h3>
                                 <p className="text-sm text-dark-1/50 font-sans">
                                     Reach out at{" "}
-                                    <a href="mailto:support@waa.org" className="text-dark-1 underline underline-offset-2">
-                                        support@waa.org
+                                    <a href="mailto:team@waatech.xyz" className="text-dark-1 underline underline-offset-2">
+                                        team@waatech.xyz
                                     </a>
                                 </p>
                             </div>

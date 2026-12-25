@@ -45,29 +45,6 @@ export function Cart() {
         setIsSubmitting(true);
         setError(null);
 
-        // Check for Welcome Package to track redemption
-        const hasWelcomePackage = items.some(item => item.product.memberExclusive);
-
-        if (hasWelcomePackage) {
-            try {
-                // We track it as "redeemed" when they click order, 
-                // assuming they will send the email. It's a trade-off for the "free/easy" approach.
-                const ethereum = (window as any).ethereum;
-                if (ethereum?.request) {
-                    const accounts = await ethereum.request({ method: 'eth_accounts' });
-                    if (accounts?.[0]) {
-                        await fetch('/api/redemption', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ address: accounts[0] }),
-                        });
-                    }
-                }
-            } catch (e) {
-                console.error('Failed to mark redemption', e);
-            }
-        }
-
         const orderId = `WAA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
         const subject = `New WAA Order: ${orderId}`;
 
@@ -103,6 +80,29 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
         } else {
             const mailtoLink = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             window.location.href = mailtoLink;
+        }
+
+        // Check for Welcome Package to track redemption
+        const hasWelcomePackage = items.some(item => item.product.memberExclusive);
+
+        if (hasWelcomePackage) {
+            try {
+                // Runs after the mail window is opened: awaiting first would use
+                // up the click and get the Gmail popup blocked.
+                const ethereum = (window as any).ethereum;
+                if (ethereum?.request) {
+                    const accounts = await ethereum.request({ method: 'eth_accounts' });
+                    if (accounts?.[0]) {
+                        await fetch('/api/redemption', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ address: accounts[0] }),
+                        });
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to mark redemption', e);
+            }
         }
 
         setOrderId(orderId);

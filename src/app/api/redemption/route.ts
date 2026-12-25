@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ hasRedeemed, address });
     } catch (error) {
         console.error("Error checking redemption:", error);
-        return NextResponse.json({ hasRedeemed: false, address });
+        return NextResponse.json({ error: "Redemption status unavailable" }, { status: 503 });
     }
 }
 

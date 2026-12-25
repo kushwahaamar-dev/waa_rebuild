@@ -30,6 +30,8 @@ export const AsciiCube = ({ size = 200, className = "" }: { size?: number; class
             targetY = x * 2; // Mouse X controls rotation around Y axis
         };
 
+        let animId: number;
+
         const animate = () => {
             // Smooth lerp
             currentX += (targetX - currentX) * 0.05;
@@ -45,11 +47,11 @@ export const AsciiCube = ({ size = 200, className = "" }: { size?: number; class
                 y: currentY + idleY
             });
 
-            requestAnimationFrame(animate);
+            animId = requestAnimationFrame(animate);
         };
 
         window.addEventListener("mousemove", handleMouseMove);
-        const animId = requestAnimationFrame(animate);
+        animId = requestAnimationFrame(animate);
 
         return () => {
             window.removeEventListener("mousemove", handleMouseMove);

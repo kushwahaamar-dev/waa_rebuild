@@ -103,6 +103,7 @@ export function ColorIsBlue() {
         const startTime = performance.now();
 
         let animId: number;
+        let landTimer: ReturnType<typeof setTimeout>;
 
         const animate = (now: number) => {
             const elapsed = now - startTime;
@@ -118,14 +119,17 @@ export function ColorIsBlue() {
             } else {
                 // Landed on orange — save final rotation
                 finalRotationRef.current = targetRotation;
-                setTimeout(() => setPhase("landed"), 300);
+                landTimer = setTimeout(() => setPhase("landed"), 300);
             }
         };
 
         drawWheel(ctx, canvas.width, 0);
         animId = requestAnimationFrame(animate);
 
-        return () => cancelAnimationFrame(animId);
+        return () => {
+            cancelAnimationFrame(animId);
+            clearTimeout(landTimer);
+        };
     }, [phase, drawWheel]);
 
     // "Landed" phase — show orange result briefly
@@ -159,7 +163,7 @@ export function ColorIsBlue() {
 
     // Animate wheel to blue once wheelBlue is triggered
     useEffect(() => {
-        if (!wheelBlue) return;
+        if (!wheelBlue || phase !== "sike") return;
 
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -169,6 +173,7 @@ export function ColorIsBlue() {
         const duration = 800;
         const startTime = performance.now();
         let animId: number;
+        let videoTimer: ReturnType<typeof setTimeout>;
 
         const animate = (now: number) => {
             const elapsed = now - startTime;
@@ -181,7 +186,7 @@ export function ColorIsBlue() {
                 animId = requestAnimationFrame(animate);
             } else {
                 // Wheel is fully blue — wait a beat then go to video
-                setTimeout(() => {
+                videoTimer = setTimeout(() => {
                     setPhase("video");
                     setShowText(false);
                     setSikeText(false);
@@ -191,8 +196,11 @@ export function ColorIsBlue() {
         };
 
         animId = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(animId);
-    }, [wheelBlue, drawWheel]);
+        return () => {
+            cancelAnimationFrame(animId);
+            clearTimeout(videoTimer);
+        };
+    }, [wheelBlue, phase, drawWheel]);
 
     useEffect(() => {
         if (phase !== "video") return;
