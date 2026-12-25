@@ -254,22 +254,6 @@ def verify_bounded_ttl_cache() -> None:
     prove("6. BoundedTtlCache capacity bound & strict TTL expiration", s)
 
 
-def verify_poap_id_bounds() -> None:
-    """Invariant 7: POAP event ID parser accepts strictly positive safe integers."""
-    event_id = Int("event_id")
-    max_safe = (1 << 53) - 1
-    accepted = And(event_id >= 1, event_id <= max_safe)
-
-    s = Solver()
-    invariant = And(
-        If(event_id <= 0, Not(accepted), True),
-        If(event_id > max_safe, Not(accepted), True),
-        If(accepted, And(event_id > 0, event_id <= max_safe), True),
-    )
-    s.add(Not(invariant))
-    prove("7. POAP eventId positive safe-integer validation bounds", s)
-
-
 def main() -> None:
     print("=== WAA Rebuild Z3 Formal Verification ===")
     verify_membership_priority_and_uint256()
@@ -278,8 +262,7 @@ def main() -> None:
     verify_wheel_pointer_geometry()
     verify_spatial_grid_completeness()
     verify_bounded_ttl_cache()
-    verify_poap_id_bounds()
-    print("\nAll 7 formal invariants PROVED (UNSAT on negation).")
+    print("\nAll 6 formal invariants PROVED (UNSAT on negation).")
 
 
 if __name__ == "__main__":

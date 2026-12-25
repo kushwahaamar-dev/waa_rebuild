@@ -10,7 +10,6 @@ import {
     parseHexBalance,
     resolveMembershipFromBatch,
 } from "../src/lib/membership.ts";
-import { extractPoapImageUrl, parsePoapEventId } from "../src/lib/poap.ts";
 import { findParticleConnections } from "../src/lib/particleGrid.ts";
 import {
     advanceKeySequence,
@@ -294,25 +293,8 @@ test("Property [ParticleNetwork]: findParticleConnections matches brute-force or
 // ============================================================================
 // 7. Commits 8bedb21 & 055e2e3 + POAP/Product data integrity
 // ============================================================================
-test("Property [POAP API & data]: parsePoapEventId, extractPoapImageUrl, and dataset invariants", () => {
+test("Property [POAP data]: dataset invariants", () => {
     const rng = makeRng(909);
-    for (let i = 0; i < 200; i++) {
-        const id = randInt(rng, 1, 9_999_999);
-        assert.equal(parsePoapEventId(String(id)), id);
-    }
-    for (const bad of [null, undefined, "", "0", "-1", "12.3", "abc", "12abc", "NaN", "Infinity"]) {
-        assert.equal(parsePoapEventId(bad), null);
-    }
-
-    // HTML extraction
-    for (let i = 0; i < 100; i++) {
-        const uuid = `${randHex(rng, 8)}-${randHex(rng, 4)}-${randHex(rng, 4)}`.toLowerCase();
-        const ext = ["png", "gif", "webp"][i % 3];
-        const url = `https://assets.poap.xyz/${uuid}.${ext}`;
-        const html = `<html><body><img src="${url}" /></body></html>`;
-        assert.equal(extractPoapImageUrl(html), url);
-    }
-    assert.equal(extractPoapImageUrl("<html><body>no assets here</body></html>"), null);
 
     // POAP dataset partition invariant
     const years = getYears();

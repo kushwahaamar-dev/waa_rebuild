@@ -1,6 +1,5 @@
 import { performance } from "node:perf_hooks";
 import { findParticleConnections, type ParticlePoint } from "../src/lib/particleGrid.ts";
-import { extractPoapImageUrl } from "../src/lib/poap.ts";
 import {
     BoundedTtlCache,
     buildMembershipRpcBatch,
@@ -99,26 +98,6 @@ function makeParticles(n: number, width = 1920, height = 1080): ParticlePoint[] 
         x: rng() * width,
         y: rng() * height,
     }));
-}
-
-// --- 2. POAP HTML extraction ---
-function legacyExtractPoapImageUrl(html: string): string | null {
-    const assetMatches = html.match(/https:\/\/assets\.poap\.xyz\/[a-f0-9-]+\.(gif|png|webp)/gi);
-    if (assetMatches && assetMatches.length > 0) return assetMatches[0];
-    const fallbackMatch = html.match(/https:\/\/assets\.poap\.xyz\/[^"'\s<>]+\.(gif|png|webp)/i);
-    if (fallbackMatch) return fallbackMatch[0].replace(/\\"/g, "");
-    return null;
-}
-
-function makeRealisticPoapHtml(): string {
-    const header = "<html><head><title>POAP Event</title></head><body>" + "<div>metadata</div>".repeat(400);
-    const mainImg = `<img srcset="https://assets.poap.xyz/01234567-89ab-cdef-0123-456789abcdef.png 1x" />`;
-    const related = Array.from(
-        { length: 40 },
-        (_, i) => `<img src="https://assets.poap.xyz/deadbeef-0000-4000-8000-${String(i).padStart(12, "0")}.webp" />`
-    ).join("\n");
-    const footer = "<p>collector row</p>".repeat(4000) + "</body></html>";
-    return header + mainImg + related + footer;
 }
 
 // --- 3. Membership RPC (simulated 12ms Base RPC RTT) ---
@@ -222,29 +201,6 @@ async function main() {
                 : "Grid cell hashing & neighbor bucket lookup"
         );
     }
-
-    // 2. POAP HTML extraction
-    const html = makeRealisticPoapHtml();
-    const poapBefore = benchSync(
-        () => {
-            for (let i = 0; i < 200; i++) legacyExtractPoapImageUrl(html);
-        },
-        5,
-        30
-    );
-    const poapAfter = benchSync(
-        () => {
-            for (let i = 0; i < 200; i++) extractPoapImageUrl(html);
-        },
-        5,
-        30
-    );
-    formatStats(
-        `POAP HTML image extraction (${(html.length / 1024).toFixed(1)}KB doc x 200)`,
-        poapBefore,
-        poapAfter,
-        "Regex engine scan up to first assets.poap.xyz URL"
-    );
 
     // 3a. Membership RPC cold non-member (batch vs sequential)
     const testAddr = "0x1234567890abcdef1234567890abcdef12345678";

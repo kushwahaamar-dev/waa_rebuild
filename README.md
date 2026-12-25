@@ -184,7 +184,6 @@ npm run lint
 |---|---|---|
 | `/api/membership` | GET | Checks if a wallet address holds the WAA NFT on Base |
 | `/api/redemption` | GET/POST | Tracks welcome package redemption status |
-| `/api/poap` | GET | Fetches POAP event attendance data |
 
 ---
 
@@ -273,7 +272,7 @@ html
 - **Membership:** `MembershipProvider` checks NFT ownership via `/api/membership` on wallet connect. Result is available globally through `useMembership()` hook.
 - **Cart:** Zustand store (`cartStore.ts`) manages cart items. Checkout creates a Stripe session server-side.
 - **On-chain data:** `NFTWidget` fetches directly from Blockscout API (client-side, no backend proxy needed).
-- **POAP data:** Fetched via `/api/poap` which proxies to the POAP API.
+- **POAP data:** Static list in `src/data/poap-events.ts`; cards show the optional `image` URL, or the event's first letter when there is none.
 
 ### Design System
 
