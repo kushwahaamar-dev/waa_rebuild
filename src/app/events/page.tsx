@@ -40,7 +40,7 @@ export default function EventsPage() {
                 </div>
                 <div className="max-w-4xl relative z-10">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-2 px-4 py-1.5 bg-dark-1/5 border border-dark-1/10 text-dark-1/70 rounded-full text-sm font-mono mb-6"
                     >
@@ -49,7 +49,7 @@ export default function EventsPage() {
                     </motion.div>
 
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className="text-5xl md:text-7xl font-serif mb-6 text-dark-1"
@@ -58,7 +58,7 @@ export default function EventsPage() {
                     </motion.h1>
 
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
                         className="text-xl text-dark-1/60 font-sans max-w-2xl"
@@ -68,7 +68,7 @@ export default function EventsPage() {
 
                     {/* Stats Row */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
                         className="flex flex-wrap items-center gap-6 md:gap-10 mt-10"
@@ -169,7 +169,7 @@ export default function EventsPage() {
 
             {/* Content Area */}
             <section className="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full py-12">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                     {activeTab === 'upcoming' ? (
                         <motion.div
                             key="upcoming"
