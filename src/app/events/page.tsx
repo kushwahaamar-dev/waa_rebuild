@@ -29,9 +29,7 @@ export default function EventsPage() {
         <main className="min-h-screen bg-light-1 flex flex-col">
             <Navbar />
 
-            {/* Hero Header */}
             <section className="relative pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full overflow-hidden">
-                {/* ASCII Decorations - Thematic to Events */}
                 <div className="absolute top-24 right-4 hidden lg:block opacity-35">
                     <AsciiPOAPBadge />
                 </div>
@@ -66,7 +64,6 @@ export default function EventsPage() {
                         Join us at upcoming workshops and sessions, or explore our past events preserved forever on-chain as POAPs.
                     </motion.p>
 
-                    {/* Stats Row */}
                     <motion.div
                         initial={false}
                         animate={{ opacity: 1, y: 0 }}
@@ -104,7 +101,6 @@ export default function EventsPage() {
                 </div>
             </section>
 
-            {/* Tab Navigation */}
             <section className="sticky top-16 z-40 bg-light-1/80 backdrop-blur-xl border-y border-dark-1/5">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -138,7 +134,6 @@ export default function EventsPage() {
                             ))}
                         </div>
 
-                        {/* Year Filter (only for past events) */}
                         <AnimatePresence>
                             {activeTab === 'past' && (
                                 <motion.div
@@ -167,7 +162,6 @@ export default function EventsPage() {
                 </div>
             </section>
 
-            {/* Content Area */}
             <section className="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full py-12">
                 <AnimatePresence mode="wait" initial={false}>
                     {activeTab === 'upcoming' ? (
@@ -178,7 +172,6 @@ export default function EventsPage() {
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.3 }}
                         >
-                            {/* Luma Embed */}
                             <div className="bg-white rounded-2xl border border-dark-1/10 overflow-hidden shadow-sm min-h-[600px] relative">
                                 <iframe
                                     src="https://lu.ma/embed/calendar/cal-G1ZxPHJzz4H3U2C/events"
@@ -216,7 +209,6 @@ export default function EventsPage() {
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.3 }}
                         >
-                            {/* Collection Link Banner */}
                             <div className="mb-10 p-6 bg-white rounded-2xl border border-dark-1/10">
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                     <div className="flex items-center gap-4">
@@ -236,7 +228,6 @@ export default function EventsPage() {
                                 </div>
                             </div>
 
-                            {/* POAP Grid - Visual Gallery */}
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 md:gap-8">
                                 {filteredEvents.map((event, index) => (
                                     <POAPCard key={event.id} event={event} index={index} />
@@ -250,7 +241,6 @@ export default function EventsPage() {
                                 </div>
                             )}
 
-                            {/* Bottom CTA */}
                             <div className="mt-16 text-center">
                                 <p className="text-sm text-dark-1/40 mb-4">
                                     Want to see the full collection with all artwork?

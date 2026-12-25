@@ -34,7 +34,6 @@ export function WalletConnect() {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex items-center gap-2"
             >
-                {/* Membership Status Badge */}
                 {isChecking ? (
                     <div className="flex items-center gap-2 px-4 py-2.5 bg-dark-1/5 rounded-full border border-dark-1/10">
                         <Loader2 className="w-3.5 h-3.5 animate-spin text-dark-1/50" />
@@ -59,7 +58,6 @@ export function WalletConnect() {
                     </div>
                 )}
 
-                {/* Connected Wallet Address */}
                 <button
                     onClick={() => disconnect()}
                     className="flex items-center gap-2 px-4 py-2.5 bg-dark-1/5 hover:bg-dark-1/10 rounded-full border border-dark-1/10 transition-colors group"
@@ -88,7 +86,6 @@ export function WalletConnect() {
                 <span>{isPending ? "Connecting..." : "Connect Wallet"}</span>
             </motion.button>
 
-            {/* Wallet Selection Modal */}
             <AnimatePresence>
                 {showModal && (
                     <motion.div
@@ -156,7 +153,6 @@ export function WalletConnect() {
 }
 
 function WalletIcon({ connector }: { connector: string }) {
-    // Simple text-based icons for different wallets
     const icons: Record<string, string> = {
         "MetaMask": "🦊",
         "Coinbase Wallet": "🔵",

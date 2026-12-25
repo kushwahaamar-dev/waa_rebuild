@@ -28,7 +28,6 @@ export function Navbar() {
         <nav className="fixed top-0 left-0 right-0 z-50 bg-light-1/80 backdrop-blur-md border-b border-dark-1/5">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
-                    {/* Logo */}
                     <motion.div
                         className="flex-shrink-0"
                         whileHover={{ scale: 1.05 }}
@@ -47,7 +46,6 @@ export function Navbar() {
                         </Link>
                     </motion.div>
 
-                    {/* Desktop Links */}
                     <div className="hidden md:flex items-center space-x-8">
                         {links.map((link) => {
                             const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
@@ -59,7 +57,6 @@ export function Navbar() {
                                         }`}
                                 >
                                     {link.label}
-                                    {/* Active underline */}
                                     {isActive && (
                                         <motion.span
                                             layoutId="navbar-active"
@@ -67,7 +64,6 @@ export function Navbar() {
                                             transition={{ type: "spring", stiffness: 400, damping: 30 }}
                                         />
                                     )}
-                                    {/* Hover underline (only when not active) */}
                                     {!isActive && (
                                         <span className="absolute left-0 -bottom-0.5 w-0 h-[2px] bg-dark-1 transition-all duration-300 ease-out group-hover:w-full" />
                                     )}
@@ -89,7 +85,6 @@ export function Navbar() {
                         </Link>
                     </div>
 
-                    {/* Mobile Menu Button */}
                     <div className="md:hidden">
                         <motion.button
                             onClick={() => setIsOpen(!isOpen)}
@@ -124,7 +119,6 @@ export function Navbar() {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div

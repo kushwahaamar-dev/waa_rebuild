@@ -88,18 +88,14 @@ export const poapEvents: POAPEvent[] = [
     { id: 167419, name: "WAA'S FIRST GM", date: "Jan 29, 2024", collectors: 35, year: 2024 },
 ];
 
-// Get total collectors across all events
 export const getTotalCollectors = () =>
     poapEvents.reduce((sum, event) => sum + event.collectors, 0);
 
-// Get events by year
 export const getEventsByYear = (year: number) =>
     poapEvents.filter(event => event.year === year);
 
-// Get unique years
 export const getYears = () =>
     [...new Set(poapEvents.map(event => event.year))].sort((a, b) => b - a);
 
-// Get POAP drop URL
 export const getPoapDropUrl = (eventId: number) =>
     `https://poap.gallery/event/${eventId}`;

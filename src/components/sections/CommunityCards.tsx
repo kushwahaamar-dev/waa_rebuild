@@ -42,7 +42,6 @@ export function CommunityCards() {
     return (
         <section className="py-24 md:py-32" ref={ref}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header */}
                 <div className="mb-16">
                     <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">
                         Get Involved
@@ -52,7 +51,6 @@ export function CommunityCards() {
                     </h2>
                 </div>
 
-                {/* Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {communities.map((item, i) => {
                         const isExternal = item.href.startsWith("http")
@@ -64,7 +62,6 @@ export function CommunityCards() {
                                 transition={{ duration: 0.5, delay: i * 0.1 }}
                                 className="group relative bg-white border border-dark-1/10 rounded-2xl p-8 hover:border-dark-1/20 transition-all duration-300 overflow-hidden"
                             >
-                                {/* Top accent line on hover */}
                                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-dark-1 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
 
                                 <div className="w-12 h-12 rounded-xl bg-dark-1/5 border border-dark-1/10 flex items-center justify-center mb-6 text-dark-1/60 group-hover:text-dark-1 transition-colors">

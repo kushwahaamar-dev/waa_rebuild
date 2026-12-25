@@ -36,7 +36,6 @@ export function ColorIsBlue() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const finalRotationRef = useRef(0);
 
-    // Draw color wheel on canvas with custom colors
     const drawWheel = useCallback((ctx: CanvasRenderingContext2D, size: number, rot: number, colors: string[] = WHEEL_COLORS) => {
         const cx = size / 2;
         const cy = size / 2;
@@ -65,7 +64,6 @@ export function ColorIsBlue() {
 
         ctx.restore();
 
-        // Center circle
         ctx.beginPath();
         ctx.arc(cx, cy, 20, 0, 2 * Math.PI);
         ctx.fillStyle = "#fff";
@@ -77,7 +75,6 @@ export function ColorIsBlue() {
 
     useSecretCode(SECRET_CODE, phase === "idle", () => setPhase("spinning"));
 
-    // Escape to dismiss
     useEffect(() => {
         if (phase === "idle") return;
         const handleKey = (e: KeyboardEvent) => {
@@ -106,6 +103,7 @@ export function ColorIsBlue() {
         const startTime = performance.now();
 
         let animId: number;
+        let landTimer: ReturnType<typeof setTimeout>;
 
         const animate = (now: number) => {
             const elapsed = now - startTime;
@@ -121,15 +119,17 @@ export function ColorIsBlue() {
             } else {
                 // Landed on orange — save final rotation
                 finalRotationRef.current = targetRotation;
-                setTimeout(() => setPhase("landed"), 300);
+                landTimer = setTimeout(() => setPhase("landed"), 300);
             }
         };
 
-        // Initial draw
         drawWheel(ctx, canvas.width, 0);
         animId = requestAnimationFrame(animate);
 
-        return () => cancelAnimationFrame(animId);
+        return () => {
+            cancelAnimationFrame(animId);
+            clearTimeout(landTimer);
+        };
     }, [phase, drawWheel]);
 
     // "Landed" phase — show orange result briefly
@@ -163,7 +163,7 @@ export function ColorIsBlue() {
 
     // Animate wheel to blue once wheelBlue is triggered
     useEffect(() => {
-        if (!wheelBlue) return;
+        if (!wheelBlue || phase !== "sike") return;
 
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -173,6 +173,7 @@ export function ColorIsBlue() {
         const duration = 800;
         const startTime = performance.now();
         let animId: number;
+        let videoTimer: ReturnType<typeof setTimeout>;
 
         const animate = (now: number) => {
             const elapsed = now - startTime;
@@ -185,7 +186,7 @@ export function ColorIsBlue() {
                 animId = requestAnimationFrame(animate);
             } else {
                 // Wheel is fully blue — wait a beat then go to video
-                setTimeout(() => {
+                videoTimer = setTimeout(() => {
                     setPhase("video");
                     setShowText(false);
                     setSikeText(false);
@@ -195,10 +196,12 @@ export function ColorIsBlue() {
         };
 
         animId = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(animId);
-    }, [wheelBlue, drawWheel]);
+        return () => {
+            cancelAnimationFrame(animId);
+            clearTimeout(videoTimer);
+        };
+    }, [wheelBlue, phase, drawWheel]);
 
-    // Video phase — auto play
     useEffect(() => {
         if (phase !== "video") return;
         const v = videoRef.current;
@@ -225,10 +228,8 @@ export function ColorIsBlue() {
                         phase === "video" || (phase === "sike" && wheelBlue) ? "#0047FF" : "#111",
                 }}
             >
-                {/* Spinning Wheel + Landed + Sike Phases (wheel stays visible) */}
                 {(phase === "spinning" || phase === "landed" || phase === "sike") && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        {/* Title */}
                         <motion.h2
                             initial={{ opacity: 0, y: -30 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -237,9 +238,7 @@ export function ColorIsBlue() {
                             {phase === "sike" && sikeText ? "" : "What's your color?"}
                         </motion.h2>
 
-                        {/* Wheel Container */}
                         <div className="relative">
-                            {/* Pointer (top center) */}
                             <div
                                 className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-20"
                                 style={{
@@ -259,7 +258,6 @@ export function ColorIsBlue() {
                                 className="w-[300px] h-[300px] md:w-[400px] md:h-[400px]"
                             />
 
-                            {/* SIKE MF text overlaid on the blue wheel */}
                             {phase === "sike" && sikeText && (
                                 <motion.div
                                     initial={{ scale: 0, rotate: -20 }}
@@ -282,7 +280,6 @@ export function ColorIsBlue() {
                             )}
                         </div>
 
-                        {/* Landed result text */}
                         {phase === "landed" && showText && (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.5 }}
@@ -302,7 +299,6 @@ export function ColorIsBlue() {
                             </motion.div>
                         )}
 
-                        {/* IT'S BLUE text below wheel during sike */}
                         {phase === "sike" && sikeText && (
                             <motion.p
                                 initial={{ opacity: 0 }}
@@ -318,7 +314,6 @@ export function ColorIsBlue() {
 
 
 
-                {/* Video Phase */}
                 {phase === "video" && (
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -333,14 +328,12 @@ export function ColorIsBlue() {
                             controls={false}
                         />
 
-                        {/* ESC hint */}
                         <p className="absolute bottom-6 right-6 text-white/40 text-xs font-mono">
                             Press ESC to exit
                         </p>
                     </motion.div>
                 )}
 
-                {/* ESC hint for all phases */}
                 {phase !== "video" && (
                     <p className="absolute bottom-6 right-6 text-white/30 text-xs font-mono z-50">
                         Press ESC to exit

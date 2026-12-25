@@ -56,7 +56,7 @@ const activities = [
     },
 ]
 
-function AnimatedStat({ value, prefix = "", suffix = "", label }: { value: number; prefix?: string; suffix?: string; label: string }) {
+function AnimatedStat({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) {
     const ref = useRef<HTMLDivElement>(null)
     const isInView = useInView(ref, { once: true })
     const [count, setCount] = useState(0)
@@ -81,7 +81,7 @@ function AnimatedStat({ value, prefix = "", suffix = "", label }: { value: numbe
     return (
         <div ref={ref}>
             <div className="text-3xl md:text-4xl font-serif text-dark-1">
-                {prefix}{count}{suffix}
+                {count}{suffix}
             </div>
             <div className="text-xs font-mono uppercase tracking-wider text-dark-1/40 mt-1">
                 {label}
@@ -97,7 +97,6 @@ export function ActivitiesTabs() {
     return (
         <section className="py-24 md:py-32">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header */}
                 <div className="mb-16">
                     <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">
                         What Happens Here
@@ -107,7 +106,6 @@ export function ActivitiesTabs() {
                     </h2>
                 </div>
 
-                {/* Tab Navigation */}
                 <div className="flex flex-wrap gap-2 mb-12">
                     {activities.map((activity) => (
                         <button
@@ -134,7 +132,6 @@ export function ActivitiesTabs() {
                     ))}
                 </div>
 
-                {/* Content Area */}
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={activeTab}
@@ -144,7 +141,6 @@ export function ActivitiesTabs() {
                         transition={{ duration: 0.3 }}
                         className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
                     >
-                        {/* Left: Mascot visual */}
                         <div className="aspect-[4/3] bg-dark-1/5 rounded-2xl border border-dark-1/10 flex items-center justify-center overflow-hidden">
                             <motion.div
                                 initial={{ scale: 0.8, opacity: 0 }}
@@ -161,7 +157,6 @@ export function ActivitiesTabs() {
                             </motion.div>
                         </div>
 
-                        {/* Right: Text + Stats */}
                         <div>
                             <h3 className="text-3xl font-serif text-dark-1 mb-4">
                                 {activeActivity.title}
@@ -170,7 +165,6 @@ export function ActivitiesTabs() {
                                 {activeActivity.description}
                             </p>
 
-                            {/* Stats */}
                             <div className="grid grid-cols-3 gap-6">
                                 {activeActivity.stats.map((stat, i) => (
                                     <AnimatedStat

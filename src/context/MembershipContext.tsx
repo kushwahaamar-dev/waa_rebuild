@@ -52,14 +52,15 @@ export function MembershipProvider({ children }: { children: ReactNode }) {
                     fetch(`/api/redemption?address=${encoded}`, { signal: controller.signal }),
                 ]);
 
-                const [membershipData, redemptionData] = await Promise.all([
-                    membershipRes.json(),
-                    redemptionRes.json(),
-                ]);
+                const membershipData = await membershipRes.json();
+                const redemptionData = redemptionRes.ok ? await redemptionRes.json() : null;
 
                 if (!controller.signal.aborted) {
                     setIsMember(membershipData.isMember === true);
-                    setHasRedeemed(redemptionData.hasRedeemed === true);
+                    setHasRedeemed(redemptionData?.hasRedeemed === true);
+                    if (!redemptionRes.ok) {
+                        console.error(`Redemption check failed: ${redemptionRes.status}`);
+                    }
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -82,11 +83,14 @@ export function MembershipProvider({ children }: { children: ReactNode }) {
         if (!address) return;
 
         try {
-            await fetch("/api/redemption", {
+            const res = await fetch("/api/redemption", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ address }),
             });
+            if (!res.ok) {
+                throw new Error(`Redemption failed: ${res.status}`);
+            }
             setHasRedeemed(true);
         } catch (error) {
             console.error("Error marking as redeemed:", error);

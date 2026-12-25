@@ -15,7 +15,6 @@ export function Cart() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [orderId, setOrderId] = useState<string | null>(null);
 
-    // Form state
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
@@ -46,30 +45,6 @@ export function Cart() {
         setIsSubmitting(true);
         setError(null);
 
-        // Check for Welcome Package to track redemption
-        const hasWelcomePackage = items.some(item => item.product.memberExclusive);
-
-        if (hasWelcomePackage) {
-            try {
-                // We track it as "redeemed" when they click order, 
-                // assuming they will send the email. It's a trade-off for the "free/easy" approach.
-                const ethereum = (window as any).ethereum;
-                if (ethereum?.request) {
-                    const accounts = await ethereum.request({ method: 'eth_accounts' });
-                    if (accounts?.[0]) {
-                        await fetch('/api/redemption', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ address: accounts[0] }),
-                        });
-                    }
-                }
-            } catch (e) {
-                console.error('Failed to mark redemption', e);
-            }
-        }
-
-        // Construct Mailto Link
         const orderId = `WAA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
         const subject = `New WAA Order: ${orderId}`;
 
@@ -97,7 +72,6 @@ Please send this email to submit your order.
 We will reply with payment instructions (Venmo/Zelle) and pickup details.
         `.trim();
 
-        // recipients
         const recipients = 'team@waatech.xyz';
 
         if (mode === 'gmail') {
@@ -108,7 +82,29 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
             window.location.href = mailtoLink;
         }
 
-        // Clear cart and show success state
+        // Check for Welcome Package to track redemption
+        const hasWelcomePackage = items.some(item => item.product.memberExclusive);
+
+        if (hasWelcomePackage) {
+            try {
+                // Runs after the mail window is opened: awaiting first would use
+                // up the click and get the Gmail popup blocked.
+                const ethereum = (window as any).ethereum;
+                if (ethereum?.request) {
+                    const accounts = await ethereum.request({ method: 'eth_accounts' });
+                    if (accounts?.[0]) {
+                        await fetch('/api/redemption', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ address: accounts[0] }),
+                        });
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to mark redemption', e);
+            }
+        }
+
         setOrderId(orderId);
         setStep('success');
         clearCart();
@@ -131,7 +127,6 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
         <AnimatePresence>
             {isOpen && (
                 <>
-                    {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -140,7 +135,6 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                         className="fixed inset-0 bg-dark-1/60 backdrop-blur-sm z-50"
                     />
 
-                    {/* Cart Drawer */}
                     <motion.div
                         initial={{ x: '100%' }}
                         animate={{ x: 0 }}
@@ -148,9 +142,7 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
                         className="fixed right-0 top-0 h-full w-full max-w-lg bg-light-1 shadow-2xl z-50 overflow-y-auto" data-lenis-prevent
                     >
-                        {/* Inner wrapper for proper layout */}
                         <div className="min-h-full flex flex-col">
-                            {/* Header */}
                             <div className="sticky top-0 bg-light-1 z-10 flex items-center justify-between p-6 border-b border-dark-1/10">
                                 <div className="flex items-center gap-4">
                                     <div className="w-12 h-12 rounded-2xl bg-dark-1 flex items-center justify-center">
@@ -183,9 +175,7 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                                 </motion.button>
                             </div>
 
-                            {/* Content Area */}
                             <div className="p-6">
-                                {/* Cart View */}
                                 {step === 'cart' && (
                                     <div className="space-y-4">
                                         {items.length === 0 ? (
@@ -244,7 +234,6 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                                     </div>
                                 )}
 
-                                {/* Checkout Form */}
                                 {step === 'checkout' && (
                                     <div className="space-y-6">
                                         <div className="space-y-4">
@@ -326,7 +315,6 @@ We will reply with payment instructions (Venmo/Zelle) and pickup details.
                                     </div>
                                 )}
 
-                                {/* Success View */}
                                 {step === 'success' && (
                                     <div className="flex flex-col items-center justify-center py-16 text-center">
                                         <div className="w-24 h-24 rounded-3xl bg-dark-1 flex items-center justify-center mb-6">

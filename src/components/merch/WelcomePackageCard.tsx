@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Gift, Check, Sparkles, Package } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
 import { useMembership } from "@/context/MembershipContext";
 import { WELCOME_PACKAGE } from "@/data/products";
@@ -15,7 +14,6 @@ export function WelcomePackageCard() {
     const [claimed, setClaimed] = useState(false);
     const addItem = useCartStore((state) => state.addItem);
 
-    // Only show for members who haven't redeemed
     if (!isMember) return null;
 
     const handleClaim = async () => {
@@ -23,10 +21,8 @@ export function WelcomePackageCard() {
 
         setIsClaiming(true);
 
-        // Add to cart
         addItem(WELCOME_PACKAGE, selectedSize);
 
-        // Mark as redeemed
         await markAsRedeemed();
         setClaimed(true);
         setIsClaiming(false);
@@ -45,7 +41,6 @@ export function WelcomePackageCard() {
 
                 <div className="relative rounded-xl bg-dark-1/50 backdrop-blur-sm p-6 md:p-8">
                     <div className="flex flex-col md:flex-row gap-6 md:gap-10 items-center">
-                        {/* Image */}
                         <div className="relative w-full md:w-64 aspect-square rounded-xl overflow-hidden bg-dark-1/30 flex-shrink-0">
                             <div className="absolute inset-0 flex items-center justify-center">
                                 <Package className="w-20 h-20 text-light-1/20" />
@@ -57,7 +52,6 @@ export function WelcomePackageCard() {
                             </div>
                         </div>
 
-                        {/* Content */}
                         <div className="flex-1 text-center md:text-left">
                             <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
                                 <Sparkles className="w-4 h-4 text-light-1/60" />
@@ -74,7 +68,6 @@ export function WelcomePackageCard() {
                                 {WELCOME_PACKAGE.description}
                             </p>
 
-                            {/* Size Selection */}
                             {!isRedeemed && WELCOME_PACKAGE.sizes && (
                                 <div className="mb-6">
                                     <p className="text-xs font-mono uppercase tracking-wider text-light-1/40 mb-2">
@@ -97,7 +90,6 @@ export function WelcomePackageCard() {
                                 </div>
                             )}
 
-                            {/* Action */}
                             {isRedeemed ? (
                                 <div className="inline-flex items-center gap-2 px-6 py-3 bg-light-1/10 rounded-full text-light-1/60">
                                     <Check className="w-4 h-4" />

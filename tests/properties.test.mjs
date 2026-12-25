@@ -25,7 +25,7 @@ import {
     updateCartItemQuantity,
 } from "../src/store/cartStore.ts";
 import { formatPrice, getProductsByCategory, products } from "../src/data/products.ts";
-import { getEventsByYear, getTotalCollectors, getYears, poapEvents } from "../src/data/poap-events.ts";
+import { getEventsByYear, getYears, poapEvents } from "../src/data/poap-events.ts";
 
 // Deterministic PRNG for reproducible property-based testing
 function makeRng(seed) {
@@ -50,9 +50,7 @@ function randHex(rng, len) {
     return out;
 }
 
-// ============================================================================
 // 1. Commit 1ee0c7f: "fix: wheel rotation now correctly lands orange at the pointer"
-// ============================================================================
 test("Property [1ee0c7f]: wheel rotation always lands exact target slice under top pointer", () => {
     const rng = makeRng(101);
     for (let trial = 0; trial < 300; trial++) {
@@ -68,9 +66,7 @@ test("Property [1ee0c7f]: wheel rotation always lands exact target slice under t
     }
 });
 
-// ============================================================================
 // 2. Commit 9eff93c: "fix easter egg: SIKE text appears first, then wheel turns blue"
-// ============================================================================
 test("Property [9eff93c]: lerpHexColor always outputs valid hex and respects endpoints & clamping", () => {
     const rng = makeRng(202);
     for (let trial = 0; trial < 300; trial++) {
@@ -86,9 +82,7 @@ test("Property [9eff93c]: lerpHexColor always outputs valid hex and respects end
     }
 });
 
-// ============================================================================
 // 3. Commit e82f480: "fix: Prevent crash in Konami listener by checking for undefined keys"
-// ============================================================================
 test("Property [e82f480]: advanceKeySequence never crashes on undefined/null/empty keys and matches exact suffix", () => {
     const rng = makeRng(303);
     const secrets = [
@@ -124,9 +118,7 @@ test("Property [e82f480]: advanceKeySequence never crashes on undefined/null/emp
     }
 });
 
-// ============================================================================
 // 4. Commits 08509c2, 58ab817, 536be72: WAA Membership NFT check & Token ID 2 priority
-// ============================================================================
 test("Property [08509c2/58ab817/536be72]: ABI balanceOf encoding & Eth address validation", () => {
     const rng = makeRng(404);
     for (let trial = 0; trial < 200; trial++) {
@@ -203,9 +195,7 @@ test("Property [membership cache]: BoundedTtlCache enforces maxEntries and TTL e
     }
 });
 
-// ============================================================================
 // 5. Commit 22f78fb + cart invariants: immutable cart math & invalid quantity guards
-// ============================================================================
 test("Property [22f78fb]: Cart operations are immutable, keep totals exact, and guard invalid quantities", () => {
     const rng = makeRng(707);
     let cart = [];
@@ -250,9 +240,7 @@ test("Property [22f78fb]: Cart operations are immutable, keep totals exact, and 
     }
 });
 
-// ============================================================================
 // 6. ParticleNetwork spatial grid oracle equivalence
-// ============================================================================
 test("Property [ParticleNetwork]: findParticleConnections matches brute-force oracle with zero self/duplicate pairs", () => {
     const rng = makeRng(808);
     for (const n of [0, 1, 15, 80, 220]) {
@@ -290,9 +278,7 @@ test("Property [ParticleNetwork]: findParticleConnections matches brute-force or
     }
 });
 
-// ============================================================================
 // 7. Commits 8bedb21 & 055e2e3 + POAP/Product data integrity
-// ============================================================================
 test("Property [POAP data]: dataset invariants", () => {
     const rng = makeRng(909);
 
@@ -301,10 +287,6 @@ test("Property [POAP data]: dataset invariants", () => {
     const partitioned = years.flatMap((y) => getEventsByYear(y));
     assert.equal(partitioned.length, poapEvents.length);
     assert.equal(new Set(poapEvents.map((e) => e.id)).size, poapEvents.length);
-    assert.equal(
-        getTotalCollectors(),
-        poapEvents.reduce((acc, e) => acc + e.collectors, 0)
-    );
 
     // Products dataset & price formatting
     assert.equal(new Set(products.map((p) => p.id)).size, products.length);

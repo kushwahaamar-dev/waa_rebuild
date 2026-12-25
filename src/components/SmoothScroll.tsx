@@ -1,11 +1,9 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import Lenis from "lenis"
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-    const lenisRef = useRef<Lenis | null>(null)
-
     useEffect(() => {
         const lenis = new Lenis({
             autoRaf: true,
@@ -14,8 +12,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
             touchMultiplier: 2,
             infinite: false,
         })
-
-        lenisRef.current = lenis
 
         return () => {
             lenis.destroy()

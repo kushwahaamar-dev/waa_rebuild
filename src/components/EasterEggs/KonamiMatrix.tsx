@@ -7,7 +7,6 @@ import { useSecretCode } from "./useSecretCode";
 const DESTINATION_URL = "https://rankr.me/community/68";
 const SECRET_CODE = ["l", "v", "l", "u", "p"] as const;
 
-// Full-screen canvas-based Matrix rain
 const FullScreenMatrixRain = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,7 +17,6 @@ const FullScreenMatrixRain = () => {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        // Set canvas to full screen
         const resize = () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -43,12 +41,10 @@ const FullScreenMatrixRain = () => {
             ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
 
             for (let i = 0; i < drops.length; i++) {
-                // Random character
                 const char = charArray[Math.floor(Math.random() * charArray.length)];
                 const x = i * fontSize;
                 const y = drops[i] * fontSize;
 
-                // Brighter head of the drop
                 if (Math.random() > 0.5) {
                     ctx.fillStyle = '#00ff00'; // Bright green
                 } else {
@@ -58,7 +54,6 @@ const FullScreenMatrixRain = () => {
                 ctx.fillText(char, x, y);
 
                 // Trail characters (slightly dimmer)
-                ctx.fillStyle = 'rgba(0, 255, 0, 0.3)';
                 for (let j = 1; j < 15; j++) {
                     const trailChar = charArray[Math.floor(Math.random() * charArray.length)];
                     const opacity = 1 - (j / 15);
@@ -129,13 +124,10 @@ export function KonamiMatrix() {
                     transition={{ duration: 0.3 }}
                     className="fixed inset-0 z-[99999] bg-black overflow-hidden"
                 >
-                    {/* Full screen matrix rain */}
                     <FullScreenMatrixRain />
 
-                    {/* Overlay gradient for better text readability */}
                     <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/30" />
 
-                    {/* Center content */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-mono text-green-500 z-10">
                         <motion.div
                             initial={{ scale: 0.8, opacity: 0 }}
@@ -174,7 +166,6 @@ export function KonamiMatrix() {
                         </motion.div>
                     </div>
 
-                    {/* Scanline effect */}
                     <div
                         className="absolute inset-0 pointer-events-none opacity-10"
                         style={{
@@ -182,7 +173,6 @@ export function KonamiMatrix() {
                         }}
                     />
 
-                    {/* Vignette */}
                     <div
                         className="absolute inset-0 pointer-events-none"
                         style={{

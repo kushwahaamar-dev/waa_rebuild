@@ -34,9 +34,7 @@ export function POAPCard({ event, index }: POAPCardProps) {
                 rel="noopener noreferrer"
                 className="block"
             >
-                {/* Large Circular POAP Badge */}
                 <div className="relative">
-                    {/* Outer Glow Ring - appears on hover */}
                     <motion.div
                         className="absolute -inset-2 rounded-full bg-gradient-to-br from-dark-1/20 to-dark-1/5 blur-xl"
                         animate={{
@@ -46,7 +44,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                         transition={{ duration: 0.3 }}
                     />
 
-                    {/* Border Ring */}
                     <motion.div
                         className="absolute -inset-1 rounded-full border-2 border-dark-1/10"
                         animate={{
@@ -57,7 +54,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                         transition={{ duration: 0.3 }}
                     />
 
-                    {/* Main Circle Container */}
                     <motion.div
                         className="relative w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full overflow-hidden bg-dark-1/5 border border-dark-1/10"
                         animate={{
@@ -65,7 +61,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                         }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
                     >
-                        {/* POAP Image */}
                         {imageUrl && !imageError ? (
                             <>
                                 <Image
@@ -91,7 +86,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                             </div>
                         )}
 
-                        {/* Hover Overlay */}
                         <motion.div
                             className="absolute inset-0 bg-dark-1/60 flex items-center justify-center"
                             animate={{ opacity: isHovered ? 1 : 0 }}
@@ -104,7 +98,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                         </motion.div>
                     </motion.div>
 
-                    {/* Collector Count Badge */}
                     {event.collectors > 0 && (
                         <div className="absolute -bottom-1 -right-1 flex items-center gap-1 px-2.5 py-1 bg-white border border-dark-1/10 rounded-full shadow-sm">
                             <Users className="w-3 h-3 text-dark-1/60" />
@@ -115,7 +108,6 @@ export function POAPCard({ event, index }: POAPCardProps) {
                     )}
                 </div>
 
-                {/* Event Details */}
                 <div className="mt-4 text-center max-w-[180px]">
                     <h3 className="font-serif text-sm text-dark-1 leading-tight line-clamp-2 group-hover:text-dark-1/70 transition-colors">
                         {event.name}

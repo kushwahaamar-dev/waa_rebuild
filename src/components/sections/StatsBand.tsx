@@ -56,7 +56,6 @@ function Counter({ value, prefix = "", suffix = "", label, delay }: {
 export function StatsBand() {
     return (
         <section className="relative bg-dark-1 py-24 md:py-32 overflow-hidden">
-            {/* Subtle grid overlay */}
             <div className="absolute inset-0 opacity-[0.03]" style={{
                 backgroundSize: "50px 50px",
                 backgroundImage: "linear-gradient(to right, #f9f9f9 1px, transparent 1px), linear-gradient(to bottom, #f9f9f9 1px, transparent 1px)",

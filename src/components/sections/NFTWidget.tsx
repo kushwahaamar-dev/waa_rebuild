@@ -104,7 +104,6 @@ export function NFTWidget() {
     return (
         <section ref={ref} className="py-24 md:py-32">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header */}
                 <div className="mb-16">
                     <p className="text-xs font-mono uppercase tracking-[0.3em] text-dark-1/30 mb-4">
                         On-Chain
@@ -129,7 +128,6 @@ export function NFTWidget() {
                     </div>
                 ) : data && (
                     <div className="space-y-8">
-                        {/* Stats Row */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {[
                                 { icon: Users, label: "Holders", value: data.holders },
@@ -153,7 +151,6 @@ export function NFTWidget() {
                                 </motion.div>
                             ))}
 
-                            {/* Chain Badge */}
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -177,7 +174,6 @@ export function NFTWidget() {
                             </motion.div>
                         </div>
 
-                        {/* NFT Cards */}
                         {data.tokens.length > 0 && (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {data.tokens.map((token, i) => (
@@ -189,7 +185,6 @@ export function NFTWidget() {
                                         className="group bg-white/50 border border-dark-1/5 rounded-2xl overflow-hidden hover:border-dark-1/15 transition-all"
                                     >
                                         <div className="flex flex-col sm:flex-row">
-                                            {/* NFT Image */}
                                             {token.metadata?.image && (
                                                 <div className="relative w-full sm:w-48 h-48 sm:h-auto shrink-0 bg-dark-1/5 overflow-hidden">
                                                     <Image
@@ -202,7 +197,6 @@ export function NFTWidget() {
                                                     />
                                                 </div>
                                             )}
-                                            {/* NFT Info */}
                                             <div className="p-6 flex flex-col justify-center">
                                                 <span className="text-xs font-mono text-dark-1/30 mb-1">
                                                     Token #{token.id}
@@ -222,7 +216,6 @@ export function NFTWidget() {
                             </div>
                         )}
 
-                        {/* Recent Transfers (expandable) */}
                         {data.recentTransfers.length > 0 && (
                             <motion.div
                                 initial={{ opacity: 0 }}

@@ -42,7 +42,6 @@ export function BullishForm() {
         setForm(emptyForm);
     }, []);
 
-    // Escape to dismiss
     useEffect(() => {
         if (phase === "idle") return;
         const handleKey = (e: KeyboardEvent) => {
@@ -115,7 +114,6 @@ export function BullishForm() {
                     className="bg-light-1 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-dark-1/10"
                 >
                     {phase === "submitted" ? (
-                        /* Success State */
                         <div className="p-10 text-center">
                             <motion.div
                                 initial={{ scale: 0 }}
@@ -138,9 +136,7 @@ export function BullishForm() {
                             </button>
                         </div>
                     ) : (
-                        /* Form */
                         <>
-                            {/* Header */}
                             <div className="sticky top-0 bg-light-1/95 backdrop-blur-sm border-b border-dark-1/5 px-8 py-5 flex items-center justify-between z-10">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-xl overflow-hidden border border-dark-1/10">
@@ -160,7 +156,6 @@ export function BullishForm() {
                             </div>
 
                             <form onSubmit={handleSubmit} className="p-8 space-y-6">
-                                {/* Personal Info */}
                                 <div className="space-y-1">
                                     <p className="text-xs font-mono uppercase tracking-wider text-dark-1/40">About You</p>
                                     <div className="h-px bg-dark-1/5" />
@@ -186,7 +181,6 @@ export function BullishForm() {
                                     />
                                 </div>
 
-                                {/* Project Info */}
                                 <div className="space-y-1 pt-2">
                                     <p className="text-xs font-mono uppercase tracking-wider text-dark-1/40">Project Details</p>
                                     <div className="h-px bg-dark-1/5" />
@@ -225,7 +219,6 @@ export function BullishForm() {
                                     />
                                 </div>
 
-                                {/* Links */}
                                 <div className="space-y-1 pt-2">
                                     <p className="text-xs font-mono uppercase tracking-wider text-dark-1/40">Links</p>
                                     <div className="h-px bg-dark-1/5" />
@@ -250,7 +243,6 @@ export function BullishForm() {
                                     />
                                 </div>
 
-                                {/* Submit */}
                                 <div className="pt-4">
                                     <motion.button
                                         type="submit"
@@ -275,7 +267,6 @@ export function BullishForm() {
     );
 }
 
-/* Reusable form field */
 function FormField({
     icon,
     label,
