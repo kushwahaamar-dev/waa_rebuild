@@ -138,6 +138,34 @@ html.lenis, html.lenis body {
   animation-play-state: paused;
 }
 
+/* Hero entrance: plain CSS so it runs from first paint, before any JS loads */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-word {
+  from { opacity: 0; transform: translateY(100%); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero-word {
+  animation: hero-word 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+.hero-fade {
+  animation: hero-fade 0.5s ease-out backwards;
+}
+
 /* Reduced Motion — disable ALL animations for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -150,6 +178,12 @@ html.lenis, html.lenis body {
   }
 
   .animate-marquee {
+    animation: none;
+  }
+
+  .hero-rise,
+  .hero-word,
+  .hero-fade {
     animation: none;
   }
 }
